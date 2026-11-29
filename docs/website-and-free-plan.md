@@ -211,3 +211,16 @@ Approved by Simon on 12 Nov: the founder's note, the "Early access" label and na
   - tour (2:33): new `runtime` line ("free, however many people use it") and end ("runs on your own desktop, or on a server of your own. Try the demo…"), new end card; pictures as before (take7).
   - code (1:41): refilmed on staging; the VBA scene shows the new additions; "a form passed to Python" replaced by an event in Python and one in JavaScript.
 - **Publish only after** staging is live on main and the demo, and the new video IDs are in.
+
+## Tabila: the rebrand (Simon, 29 Nov; on branch `tabila`)
+
+- Simon, 29 Nov: the product is now **Tabila** (tabila.co.uk registered). Rename the app now as well, through staging. Keep webaccessbuilder.com and webaccessbuilder@gmail.com for the moment; the move to tabila.co.uk is a later step. The live site was backed up first (zip sent to Simon; branch `backup-web-access-builder` at `1e87d35`).
+- Look: slate (#0f172a) with a teal accent (#0f766e / #14b8a6); a new logo (a table grid whose top row and centre column form a T, with "tabila" in Space Grotesk); Inter, Space Grotesk and JetBrains Mono served from the site, not Google Fonts. The mock-up Simon liked: https://claude.ai/artifact/G3A9CrPKNzdRaDSh5j2AwG
+- Astra's review, first-release fixes: the 94% figure, "single copy" and validation claims gone from /excel/; the export module linked from /access/; the pre-order claim removed from the structured data; a worked price (£198 / £990) on Home and Pricing; a phone menu (`js/menu.js`) on every page and in the guides.
+- New structure: Home leads with "Build a shared app from Access or Excel", then three starting points and no code / low code / full code (the assistant marked Preview). Menu: From Access, From Excel, Designer, Code, Compare, Pricing, Guides. New /compare/ page (Tabila, staying in Access, Airtable, Power Apps, an AI app builder), dated 29 Nov with sources.
+- Contact form: an "Asked for" choice (Desktop, Server, both, a question), preselected from `?notify=`; the admin page shows it. Resend forwarding removed from the edge script; messages stay in Bunny storage.
+- Terms and privacy: "Tabila (formerly Web Access Builder)", 29 Nov.
+- Screenshots retaken against the renamed app; videos refilmed (`tabila-tour`, `tabila-code`) with a scripted assistant scene in the tour.
+- App (staging `49da04b`, `70c2afe`): name, logos and guides changed to Tabila; protocol names, the export manifest, the desktop data folder and the `.wab` extension kept so existing files and installs still work.
+- **For Simon:** change the display name in Bunny's `MAIL_FROM` setting; upload the two new videos (IDs then go in the pages). When the no-code branch merges, its new "Web Access Builder" strings need renaming.
+- **Publish the site and the app together**, when Simon says.
