@@ -3,18 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found · Web Access Builder</title>
+<title>Page not found · Tabila</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 <header class="titlebar">
   <div class="titlebar-inner">
-    <a class="wordmark" href="/"><img src="/img/brand/logo-white.svg" alt="Web Access Builder" width="256" height="26"></a>
+    <a class="wordmark" href="/"><img src="/img/brand/logo-white.svg" alt="Tabila" width="129" height="30"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
+    <nav id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/access/">From Access</a></li>
+        <li><a href="/excel/">From Excel</a></li>
+        <li><a href="/features/">Designer</a></li>
+        <li><a href="/vba/">Code</a></li>
+        <li><a href="/compare/">Compare</a></li>
+        <li><a href="/pricing/">Pricing</a></li>
+        <li><a href="/guides/">Guides</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-light" href="https://demo.webaccessbuilder.com" data-demo-link data-hit="demo" target="_blank" rel="noopener">Try the demo</a>
   </div>
 </header>
 <main class="hero page-404">
@@ -24,6 +36,7 @@
     <p class="hero-actions"><a class="btn btn-primary" href="/">Go to the home page</a></p>
   </div>
 </main>
+<script src="/js/menu.js" defer></script>
 <script src="/js/admin-link.js" defer></script>
 </body>
 </html>

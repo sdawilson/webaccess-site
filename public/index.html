@@ -3,32 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Web Access Builder: spreadsheet and database, together at last</title>
-<meta name="description" content="A spreadsheet with a database behind it, in your browser: worksheets, forms, reports, PivotTables and VBA on one shared database. Try it in your browser, then share it with your team as your own app.">
-<meta property="og:title" content="Web Access Builder: spreadsheet and database, together at last">
-<meta property="og:description" content="A spreadsheet with a database behind it, in your browser: worksheets, forms, reports, PivotTables and VBA on one shared database. Try it in your browser, then share it with your team as your own app.">
+<title>Tabila: build a shared app from Access or Excel</title>
+<meta name="description" content="Tabila, for Access and Excel users: bring across an Access database or connect a workbook to shared records, design forms and reports, and open the code behind each button. On your desktop or your own server.">
+<meta property="og:title" content="Tabila: build a shared app from Access or Excel">
+<meta property="og:description" content="Tabila, for Access and Excel users: bring across an Access database or connect a workbook to shared records, design forms and reports, and open the code behind each button.">
 <meta property="og:image" content="https://webaccessbuilder.com/img/og.png">
 <meta property="og:url" content="https://webaccessbuilder.com/">
 <link rel="canonical" href="https://webaccessbuilder.com/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1f4e3d">
+<meta name="theme-color" content="#0f172a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/brand/logo-mark-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/img/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <link rel="preload" as="image" href="/img/spreadsheet.webp" imagesrcset="/img/spreadsheet.webp 1136w, /img/spreadsheet@2x.webp 2272w" imagesizes="(min-width: 1000px) 620px, 94vw">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "SoftwareApplication",
- "name": "Web Access Builder",
+ "name": "Tabila",
  "applicationCategory": "BusinessApplication",
- "operatingSystem": "Web browser",
- "description": "A spreadsheet and a database in one: worksheets, forms, reports, PivotTables and VBA on a shared database, in a web browser.",
+ "operatingSystem": "Windows, web browser",
+ "description": "For Access and Excel users: bring across an Access database or connect a workbook to shared records; design forms, reports and queries; write VBA, Python or JavaScript.",
  "url": "https://webaccessbuilder.com/",
  "offers": [
   {
@@ -36,7 +35,6 @@
    "name": "Desktop",
    "price": "99",
    "priceCurrency": "GBP",
-   "availability": "https://schema.org/PreOrder",
    "description": "Paid once, for each Admin. Runs on your own computer. The people who use what you build pay nothing."
   },
   {
@@ -44,7 +42,6 @@
    "name": "Server",
    "price": "495",
    "priceCurrency": "GBP",
-   "availability": "https://schema.org/PreOrder",
    "description": "Paid once, for each Admin. The web version on your own server. The people who use what you build pay nothing."
   }
  ]
@@ -54,8 +51,8 @@
 {
  "@context": "https://schema.org",
  "@type": "VideoObject",
- "name": "Web Access Builder in use",
- "description": "A 2 minute 33 second tour of Web Access Builder: a worksheet on live data, forms, queries, reports, a PivotTable and PivotChart, a tree view, Visual Basic code, the AI assistant building a form, sharing with a team and the finished app your team uses, all in a web browser.",
+ "name": "Tabila in use",
+ "description": "A 2 minute 33 second tour of Tabila: a worksheet on live data, forms, queries, reports, a PivotTable and PivotChart, a tree view, Visual Basic code, the AI assistant building a form, sharing with a team and the finished app your team uses, all in a web browser.",
  "thumbnailUrl": "https://vz-c8b446fb-9c4.b-cdn.net/b6b813e4-94dd-4beb-82b5-bb50348ba264/thumbnail.jpg",
  "uploadDate": "2026-11-27T21:20:00+00:00",
  "duration": "PT2M33S",
@@ -69,13 +66,15 @@
 
 <header class="titlebar">
   <div class="titlebar-inner">
-    <a class="wordmark" href="/"><img src="/img/brand/logo-white.svg" alt="Web Access Builder" width="256" height="26"></a>
-    <nav aria-label="Main">
+    <a class="wordmark" href="/"><img src="/img/brand/logo-white.svg" alt="Tabila" width="129" height="30"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
+    <nav id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="/features/">Features</a></li>
-        <li><a href="/vba/">Visual Basic</a></li>
-        <li><a href="/excel/">From Excel</a></li>
         <li><a href="/access/">From Access</a></li>
+        <li><a href="/excel/">From Excel</a></li>
+        <li><a href="/features/">Designer</a></li>
+        <li><a href="/vba/">Code</a></li>
+        <li><a href="/compare/">Compare</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/guides/">Guides</a></li>
       </ul>
@@ -90,15 +89,14 @@
 <section class="hero hero-split" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="eyebrow"><span class="pill">Early access</span> <span class="eyebrow-text">A spreadsheet, a database and VBA, in your browser</span></p>
-      <h1 id="hero-title">Spreadsheet and database, together at last.</h1>
-      <p class="hero-sub">Design it, then share it with your team as your own app.</p>
-      <p class="lede">Keep your worksheets and formulas. Underneath them is a real database, so everyone works on the same records, with forms, reports and pivots on the same data.</p>
+      <p class="eyebrow"><span class="pill">Early access</span> <span class="eyebrow-text">For Access and Excel users</span></p>
+      <h1 id="hero-title">Build a shared app from Access or Excel</h1>
+      <p class="lede">Bring across an Access database, or connect an Excel-style workbook to shared records. Design the forms your team uses, print the reports it needs, and open the code behind each button.</p>
       <p class="hero-actions">
-        <a class="btn btn-primary" href="https://demo.webaccessbuilder.com" data-demo-link data-hit="demo" target="_blank" rel="noopener">Try the demo, no sign-up</a>
-        <a class="btn btn-ghost" href="/pricing/#contact">Tell me when it's ready</a>
+        <a class="btn btn-primary" href="https://demo.webaccessbuilder.com" data-demo-link data-hit="demo" target="_blank" rel="noopener">Try the sample app</a>
+        <a class="btn btn-ghost" href="#tour">Watch the product tour</a>
       </p>
-      <p class="hero-note">Try it in your browser, with no sign-up. Desktop and Server, <a href="/pricing/">paid once</a>, are coming soon, and the people who use what you build never pay.</p>
+      <p class="hero-note">Free browser demo. No sign-up. Your demo copy is temporary.</p>
     </div>
     <figure class="hero-shot">
       <div class="window">
@@ -116,68 +114,60 @@
   </div>
 </section>
 
-<!-- ============ Three proofs ============ -->
-<section class="proof" aria-labelledby="proof-title">
-  <div class="wrap">
-    <h2 id="proof-title" class="visually-hidden">What it does</h2>
-    <div class="proof-grid">
-      <article class="proof-card">
-        <a href="/img/spreadsheet-runtime-full@2x.webp" target="_blank" rel="noopener"><img src="/img/spreadsheet-runtime.webp" srcset="/img/spreadsheet-runtime.webp 1136w, /img/spreadsheet-runtime@2x.webp 2272w" sizes="(min-width: 1000px) 360px, 94vw" width="1136" height="682" loading="lazy" alt="The stock workbook as a User sees it, with no design tools"></a>
-        <h3>Worksheets on live data</h3>
-        <p>A workbook whose rows are a table's or a query's records. Your formulas, formats and layout stay; a changed cell saves its own record. No copies, and no file to lock.</p>
-        <p class="more"><a href="/excel/">Coming from Excel</a></p>
-      </article>
-      <article class="proof-card">
-        <a href="/img/pivotchart-full@2x.webp" target="_blank" rel="noopener"><img src="/img/pivotchart.webp" srcset="/img/pivotchart.webp 1136w, /img/pivotchart@2x.webp 2272w" sizes="(min-width: 1000px) 360px, 94vw" width="1136" height="682" loading="lazy" alt="A stacked column PivotChart of sales by year and category"></a>
-        <h3>Forms, reports and pivots</h3>
-        <p>Data entry forms with subforms, printed reports with totals, PivotTables, PivotCharts and nine chart types, all on the same records. No code, macros, or VBA: your choice.</p>
-        <p class="more"><a href="/features/">All the features</a></p>
-      </article>
-      <article class="proof-card">
-        <a href="/img/runtime-view-full@2x.webp" target="_blank" rel="noopener"><img src="/img/runtime-view.webp" srcset="/img/runtime-view.webp 1440w, /img/runtime-view@2x.webp 2880w" sizes="(min-width: 1000px) 360px, 94vw" width="1440" height="900" loading="lazy" alt="A User's view of an order form filling the window, with no design tools"></a>
-        <h3>Shared as your own app</h3>
-        <p>Invite your team by email. They open a link and get your forms, worksheets and reports, with no design tools, nothing to install and no licence of their own.</p>
-        <p class="more"><a href="/features/#runtime">How sharing works</a></p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Where workbooks and Access run out ============ -->
-<section class="web limits" id="why" aria-labelledby="limits-title">
+<!-- ============ Where are you starting from? ============ -->
+<section class="paths" id="start" aria-labelledby="start-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="limits-title">Where the workbook and the desktop database run out</h2>
-      <p>Most shared workbooks start small and end up running something that matters. A 2024 review of the research found errors in 94% of the spreadsheets businesses use to make decisions (<a href="https://phys.org/news/2024-08-business-spreadsheets-critical-errors.html" rel="noopener" target="_blank">reported by Phys.org</a>).</p>
+      <h2 id="start-title">Where are you starting from?</h2>
     </div>
-    <div class="limits-grid">
-      <article class="limit-card">
-        <h3>A workbook used as a database</h3>
-        <dl>
-          <div><dt>Everyone ends up working on their own copy</dt><dd>One database, opened from a link. A changed cell saves its record straight away.</dd></div>
-          <div><dt>Anything can be typed in any cell, and text and numbers mix in one column</dt><dd>Field types, required fields and validation rules, kept by the database under the sheet.</dd></div>
-          <div><dt>No real relationships: lookups that break when a row moves</dt><dd>Related tables with referential integrity, and queries that join them.</dd></div>
-          <div><dt>Whoever can open the file can change everything in it</dt><dd>Admins design, Users work with the data, and Guests only read it.</dd></div>
-          <div><dt>VBA macros don't run in Excel for the web (<a href="https://learn.microsoft.com/en-us/office/dev/scripts/resources/vba-differences" rel="noopener" target="_blank">Microsoft</a>)</dt><dd>VBA that runs in the browser, with worksheet change events.</dd></div>
-        </dl>
-        <p class="more"><a href="/excel/">What carries over from Excel, and what's different</a></p>
-      </article>
-      <article class="limit-card">
-        <h3>Access on the desktop</h3>
-        <dl>
-          <div><dt>PivotTables and PivotCharts were removed in Access 2013 (<a href="https://support.microsoft.com/en-us/office/discontinued-features-and-modified-functionality-in-access-2013-bc006fc3-5b48-499e-8c7d-9a2dfef68e2f" rel="noopener" target="_blank">Microsoft</a>)</dt><dd>Both are back, as views of any form, with drag and drop fields.</dd></div>
-          <div><dt>Access web apps were shut down in 2018 (<a href="https://support.microsoft.com/en-us/access/access-services-in-sharepoint-roadmap" rel="noopener" target="_blank">Microsoft</a>)</dt><dd>Everything runs in a web browser, on Windows or a Mac.</dd></div>
-          <div><dt>Everyone needs Access, or its runtime, installed</dt><dd>Nothing to install. People open a link.</dd></div>
-          <div><dt>A file on a shared drive, split into a front end and a back end</dt><dd>One database, on your own computer or your own server, with sign-in and roles.</dd></div>
-          <div><dt>VBA that stops at the desktop</dt><dd>VBA with the Access object model, in the browser, with a debugger.</dd></div>
-        </dl>
-        <p class="more"><a href="/access/">What you'll recognise from Access, and what changes</a></p>
-      </article>
+    <div class="path-grid path-grid-3">
+      <a class="path" href="/access/#migrate">
+        <h3>I have an Access database</h3>
+        <p>See how tables, queries, forms, reports and supported VBA move across, and where to check compatibility.</p>
+        <span class="path-go">Bring it across</span>
+      </a>
+      <a class="path" href="/excel/#migrate">
+        <h3>I work in Excel</h3>
+        <p>Keep a familiar worksheet while your team edits the same records. See what comes across from .xlsx.</p>
+        <span class="path-go">Start from a workbook</span>
+      </a>
+      <a class="path" href="/features/">
+        <h3>I want to build a new app</h3>
+        <p>Draw an order form, add a query and print a report. Open the code when you need it.</p>
+        <span class="path-go">See the designer</span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ============ Video ============ -->
+<!-- ============ No code, low code, full code ============ -->
+<section class="levels" id="levels" aria-labelledby="levels-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="levels-title">No code, low code or full code</h2>
+      <p>The same tool at every stage. What you build without code stays an ordinary form, report or query you can open up later.</p>
+    </div>
+    <div class="level-grid">
+      <article class="level">
+        <p class="level-tag">No code</p>
+        <h3>Point and click</h3>
+        <p>A form or report from a table in one click, drag-and-drop designers, the query grid, and Click Actions on buttons.</p>
+      </article>
+      <article class="level">
+        <p class="level-tag">Low code</p>
+        <h3>Macros and expressions</h3>
+        <p>Access's macro actions with If and Else, the Expression Builder, and Explain Error when something goes wrong.</p>
+      </article>
+      <article class="level">
+        <p class="level-tag">Full code</p>
+        <h3>VBA, Python and JavaScript</h3>
+        <p>The VBA you have runs as it is, with a debugger. Write any event in Python or JavaScript instead, with their libraries. <a href="/vba/">The code environment</a></p>
+      </article>
+    </div>
+    <p class="level-preview"><span class="pill">Preview</span> The assistant: describe a change, review its plan, then open the form or code it made and change it by hand. For Admins who have it switched on; not in the public demo.</p>
+  </div>
+</section>
+
 <section class="tour" id="tour" hidden aria-labelledby="tour-title">
   <div class="wrap">
     <div class="section-head">
@@ -188,113 +178,21 @@
   </div>
 </section>
 
-<!-- ============ Visual Basic, Python and JavaScript ============ -->
-<section class="feature" id="vba" aria-labelledby="vba-title">
-  <div class="wrap feature-grid">
-    <div class="feature-text">
-      <h2 id="vba-title">VBA, Python and JavaScript: all here</h2>
-      <p>Draw a form, drop controls on it, and choose the language for each event: a button's Click in Python, a text box's After Update in VBA, a key press in JavaScript. All three reach the same forms, data and commands. It runs in the browser, with nothing installed.</p>
-      <ul class="ticks">
-        <li>Event procedures in VBA, Python or JavaScript: Choose Builder asks which, and one form can mix all three</li>
-        <li>Python and JavaScript call the app as they run: <code>MsgBox</code>, <code>DoCmd</code>, recordsets, <code>DLookup</code> and your own VBA</li>
-        <li>VBA you know, moved on: class constructors, <code>Try … Catch</code>, <code>$"…"</code> strings, inline functions and <code>+=</code>. Old code runs as it is</li>
-        <li>pandas, NumPy, Matplotlib, SciPy and scikit-learn for Python, and libraries for statistics, dates and fuzzy matching for JavaScript, a tick away in References</li>
-        <li>Stored procedures in VBA: a server module runs on the server as one transaction, all or nothing</li>
-        <li>A code window with IntelliSense for VBA, breakpoints, stepping, Locals, Watches and the Immediate window</li>
-      </ul>
-      <p class="more"><a href="/vba/">Visual Basic in the browser</a> · <a href="/python/">Python and JavaScript</a></p>
+<!-- ============ Price ============ -->
+<section class="priceline" id="plans" aria-labelledby="plans-title">
+  <div class="wrap priceline-inner">
+    <div>
+      <h2 id="plans-title">Pay once. The people who use it never pay.</h2>
+      <p>Desktop £99 or Server £495, once per designer. Free for the people who use your apps. Both editions are coming soon. Server hosting is billed separately.</p>
+      <p class="priceline-example">Two designers and 25 colleagues: £198 with Desktop, or £990 with Server. The 25 colleagues add nothing.</p>
     </div>
-    <figure class="shot" data-views>
-      <div class="viewbar" role="tablist" aria-label="Code screens">
-        <button role="tab" type="button" aria-selected="true" data-img="event-python" data-alt="A form's Python module behind the Restock form: a Load, a Before Update that cancels with event.Cancel, and a button's Click that shows a message box and reads a total with DSum as it runs. The Project panel lists the form's VBA, Python and JavaScript modules together">Python events</button>
-        <button role="tab" type="button" aria-selected="false" data-img="choose-builder" data-alt="Choose Builder over the form designer, offering Macro Builder, Expression Builder, and Code Builder in VBA, Python or JavaScript for a text box's After Update">Choose Builder</button>
-        <button role="tab" type="button" aria-selected="false" data-img="event-msgbox" data-alt="A message box asking whether to reorder a product, shown by the Reorder button's Click event, which is written in Python">Running</button>
-        <button role="tab" type="button" aria-selected="false" data-img="vba-additions" data-alt="VBA using a class constructor, SortArray with an inline function, Try, Catch and Finally, and values written into strings with $&quot;…&quot;">Modern VBA</button>
-      </div>
-      <div class="frame" role="tabpanel">
-        <img src="/img/event-python.webp" srcset="/img/event-python.webp 1136w, /img/event-python@2x.webp 2272w" sizes="(min-width: 1100px) 760px, 94vw" width="1136" height="682" loading="lazy" alt="A form's Python module behind the Restock form: a Load, a Before Update that cancels with event.Cancel, and a button's Click that shows a message box and reads a total with DSum as it runs. The Project panel lists the form's VBA, Python and JavaScript modules together">
-      </div>
-    </figure>
+    <p class="hero-actions">
+      <a class="btn btn-primary" href="/pricing/">Compare the editions</a>
+      <a class="btn btn-ghost" href="/pricing/?notify=both#contact">Tell me when it's ready</a>
+    </p>
   </div>
 </section>
 
-<!-- ============ The assistant ============ -->
-<section class="feature feature-alt" id="assistant" aria-labelledby="assistant-title">
-  <div class="wrap feature-grid">
-    <div class="feature-text">
-      <h2 id="assistant-title">An assistant that builds it with you</h2>
-      <p>Say what you need in plain words. The assistant looks at what's in your database, shows you a plan, and builds it only when you say go ahead.</p>
-      <ul class="ticks">
-        <li>Nothing changes until you approve its plan, and its last build can be undone</li>
-        <li>It's sent the design of your database, not the records</li>
-        <li>Everything it makes opens in the same designers you'd use</li>
-      </ul>
-      <p class="feature-note">The assistant is new, and it's an AI: it can be wrong, so look over what it makes. <a href="/features/#assistant">More about the assistant</a></p>
-    </div>
-    <figure class="shot">
-      <div class="frame">
-        <a href="/img/assistant-full@2x.webp" target="_blank" rel="noopener"><img src="/img/assistant.webp" srcset="/img/assistant.webp 1136w, /img/assistant@2x.webp 2272w" sizes="(min-width: 1100px) 760px, 94vw" width="1136" height="682" loading="lazy" alt="The Assistant: a request in plain words to keep track of supplier deliveries, and its plan of a table, a relationship, a query, a form, a report and a menu button, waiting for Go ahead"></a>
-      </div>
-      <figcaption>A plan, waiting for Go ahead. This picture was made with a scripted stand-in for the AI, to show the steps.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ============ Plans ============ -->
-<section class="plans" id="plans" aria-labelledby="plans-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="plans-title">Try it free. Pay once to use it.</h2>
-      <p>Try every design tool in the demo, in your browser, with no sign-up. To build for real, buy Desktop or Server once: both are coming soon. There's no subscription, and the people who use what you build don't pay.</p>
-    </div>
-    <div class="plan-grid">
-      <article class="plan">
-        <h3>Demo</h3>
-        <p class="plan-price">£0</p>
-        <p class="plan-per">In your browser. No sign-up</p>
-        <ul class="ticks">
-          <li>Your own copy of the Fieldfare Traders sample, to take apart</li>
-          <li>Every design tool: worksheets, tables, queries, forms, reports, macros, VBA, Python and JavaScript</li>
-          <li>Import a workbook or an Access file of your own, up to 10 MB, to see how it comes across</li>
-          <li>Explain Error and Fix Error, with a few AI requests</li>
-          <li>Not kept: it's cleared when you end it, after 30 minutes without use, or after two hours</li>
-        </ul>
-        <p class="plan-cta"><a class="btn btn-primary" href="https://demo.webaccessbuilder.com" data-demo-link data-hit="demo" target="_blank" rel="noopener">Try the demo</a></p>
-      </article>
-      <article class="plan plan-main">
-        <h3>Desktop <span class="pill pill-soon">Coming soon</span></h3>
-        <p class="plan-price">£99 <span>once</span></p>
-        <p class="plan-per">For each Admin. Not a subscription</p>
-        <ul class="ticks">
-          <li>Build and run on your own computer, with your data kept on it</li>
-          <li>Works offline, Python included</li>
-          <li>Share on your office network: your team connects with the free runtime, or a browser</li>
-          <li>Nightly backups to a folder you choose</li>
-<li>Linked tables on SQL Server, PostgreSQL and MySQL</li>
-          <li>No limit on records</li>
-        </ul>
-        <p class="plan-cta"><a class="btn btn-ghost" href="/pricing/#contact">Tell me when it's ready</a></p>
-      </article>
-      <article class="plan">
-        <h3>Server <span class="pill pill-soon">Coming soon</span></h3>
-        <p class="plan-price">£495 <span>once</span></p>
-        <p class="plan-per">For each Admin. Not a subscription</p>
-        <ul class="ticks">
-          <li>The web version on a server of your own, in your own bunny.net account</li>
-          <li>Build in a browser, and share from a link</li>
-          <li>Your team uses the web runtime, free, from anywhere</li>
-          <li>Your data stays in your own account</li>
-<li>Linked tables on SQL Server, PostgreSQL and MySQL</li>
-        </ul>
-        <p class="plan-cta"><a class="btn btn-ghost" href="/pricing/#contact">Tell me when it's ready</a></p>
-      </article>
-    </div>
-    <p class="plan-note"><strong>Runtimes are free.</strong> You pay once for each Admin, the people who design. The people who use what you build, on the desktop or on the web, need no licence, however many they are.</p>
-    <p class="plan-note">Desktop is for Windows first. <a href="/pricing/#compare">Compare the three</a>.</p>
-  </div>
-</section>
-
-<!-- ============ Who is behind it ============ -->
 <section class="why" id="about" aria-labelledby="why-title">
   <div class="wrap why-grid">
     <h2 id="why-title">Why I built it</h2>
@@ -302,12 +200,12 @@
       <figure class="why-quote">
         <blockquote class="bubble">
           <p>I've built in Excel and Access since their earliest versions. I've watched shared workbooks grow until nobody knew which copy was right. I've built on Access features, only to see them withdrawn. And we've all been told that VBA on the web isn't possible.</p>
-          <p>So this is the tool I wanted: a spreadsheet and a database in one place, with forms, reports, pivots and VBA, running in a browser. I hope it's useful to you.</p>
+          <p>So this is the tool I wanted: a spreadsheet and a database in one place, with forms, reports, pivots and code you can read, on your desktop or in a browser. I hope it's useful to you.</p>
         </blockquote>
         <figcaption class="why-sign"><img src="/img/brand/logo-mark.svg" alt="" width="34" height="34">Simon Wilson</figcaption>
       </figure>
       <ul class="trust">
-        <li><strong>Your data stays yours.</strong> Download a complete copy of a database at any time.</li>
+        <li><strong>Your data stays yours.</strong> Back Up Database downloads a complete copy at any time.</li>
         <li><strong>On your own computer or your own server</strong>, with every database in a file of its own.</li>
         <li><strong>Independent.</strong> Not made by or connected with Microsoft.</li>
         <li><strong>A person to ask.</strong> <a href="/pricing/#contact">Get in touch</a> and you'll get a reply from the person who built it.</li>
@@ -331,15 +229,15 @@
       </details>
       <details>
         <summary>Is it Excel?</summary>
-        <p>No. Web Access Builder is an independent product, and isn't made by or connected with Microsoft. Its workbook has several sheets, formulas and formatting, and it reads and writes Excel files, but it doesn't do everything Excel does. <a href="/excel/">Coming from Excel</a> says what carries over and what doesn't.</p>
+        <p>No. Tabila is an independent product, and isn't made by or connected with Microsoft. Its workbook has several sheets, formulas and formatting, and it reads and writes Excel files, but it doesn't do everything Excel does. <a href="/excel/">Coming from Excel</a> says what carries over and what doesn't.</p>
       </details>
       <details>
         <summary>Is this Microsoft Access?</summary>
-        <p>No. It's an independent product that works the way Access does, in a browser, without Access installed. <a href="/access/">Coming from Access</a> has the detail.</p>
+        <p>No. It's an independent product that works the way Access does, on your desktop or in a browser, without Access installed. <a href="/access/">Coming from Access</a> has the detail.</p>
       </details>
       <details>
         <summary>Can I bring my workbook or my Access database?</summary>
-        <p>Yes, as a starting point. A workbook imports with its values, formulas and formatting, and its data imports into tables. An Access database imports its tables, queries, forms, reports and code. Neither comes across perfectly: the <a href="/excel/">Excel</a> and <a href="/access/">Access</a> pages say what to expect.</p>
+        <p>Yes, as a starting point. From Access, import the .accdb or .mdb for its tables, relationships and queries, and run our export module in Access for its forms, reports, macros and VBA; compile then shows what needs changing (<a href="/access/#migrate">how</a>). From Excel, import the rows into a table and the .xlsx as a sheet's layout, with supported formulas; workbook VBA is copied across by hand (<a href="/excel/#migrate">how</a>).</p>
       </details>
       <details>
         <summary>What happens to my data if I stop using it?</summary>
@@ -351,7 +249,7 @@
       </details>
       <details>
         <summary>What does the AI assistant see?</summary>
-        <p>The design of your database: its tables' fields, queries, forms, reports, macros and code. Not the records. If it would help to see a few rows of a table, it asks first, each time, and shows up to five if you allow it. It runs on Anthropic's Claude, only for Admins. Nothing it plans is built until you approve it.</p>
+        <p>It's in preview, for Admins who have it switched on, and isn't in the public demo (the demo has Explain Error and Fix Error, within a small allowance). It sees the design of your database: fields, queries, forms, reports, macros and code, not the records. If a few rows would help, it asks first, each time, and shows up to five if you allow it. It runs on Anthropic's Claude, and nothing it plans is built until you approve it.</p>
       </details>
     </div>
   </div>
@@ -365,7 +263,7 @@
     </div>
     <p class="hero-actions">
       <a class="btn btn-primary" href="https://demo.webaccessbuilder.com" data-demo-link data-hit="demo" target="_blank" rel="noopener">Try the demo, no sign-up</a>
-      <a class="btn btn-ghost" href="/pricing/#contact">Tell me when it's ready</a>
+      <a class="btn btn-ghost" href="/pricing/?notify=both#contact">Tell me when it's ready</a>
     </p>
   </div>
 </section>
@@ -374,13 +272,14 @@
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <p class="wordmark wordmark-small"><img src="/img/brand/logo-white.svg" alt="Web Access Builder" width="197" height="20"></p>
-    <p>© 2026 Simon Wilson. Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Web Access Builder is an independent product and isn't affiliated with or endorsed by Microsoft.</p>
-    <p class="footer-links"><a href="/features/">Features</a> <a href="/vba/">Visual Basic</a> <a href="/python/">Python</a> <a href="/excel/">From Excel</a> <a href="/access/">From Access</a> <a href="/pricing/">Pricing</a> <a href="/screenshots/">Screenshots</a> <a href="/guides/">Guides</a> <a href="/features/#suggest">Suggest a feature</a> <a href="/pricing/#contact">Contact</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></p>
+    <p class="wordmark wordmark-small"><img src="/img/brand/logo-white.svg" alt="Tabila" width="103" height="24"></p>
+    <p>© 2026 Simon Wilson. Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Tabila is an independent product and isn't affiliated with or endorsed by Microsoft.</p>
+    <p class="footer-links"><a href="/access/">From Access</a> <a href="/excel/">From Excel</a> <a href="/features/">Designer</a> <a href="/vba/">Visual Basic</a> <a href="/python/">Python and JavaScript</a> <a href="/compare/">Compare</a> <a href="/pricing/">Pricing</a> <a href="/screenshots/">Screenshots</a> <a href="/guides/">Guides</a> <a href="/features/#suggest">Suggest a feature</a> <a href="/pricing/#contact">Contact</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></p>
   </div>
 </footer>
 
 <script src="/js/site.js" defer></script>
+<script src="/js/menu.js" defer></script>
 <script src="/js/admin-link.js" defer></script>
 </body>
 </html>

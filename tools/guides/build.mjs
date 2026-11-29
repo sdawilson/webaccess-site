@@ -127,34 +127,35 @@ const head = (title, description, canonical) => `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} · Web Access Builder</title>
+<title>${esc(title)} · Tabila</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="https://webaccessbuilder.com${canonical}">
-<meta name="theme-color" content="#1f4e3d">
+<meta name="theme-color" content="#0f172a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/brand/logo-mark-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/img/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="titlebar">
   <div class="titlebar-inner">
-    <a class="wordmark" href="/"><img src="/img/brand/logo-white.svg" alt="Web Access Builder" width="256" height="26"></a>
-    <nav aria-label="Main">
+    <a class="wordmark" href="/"><img src="/img/brand/logo-white.svg" alt="Tabila" width="129" height="30"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
+    <nav id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="/features/">Features</a></li>
-        <li><a href="/vba/">Visual Basic</a></li>
-        <li><a href="/excel/">From Excel</a></li>
         <li><a href="/access/">From Access</a></li>
+        <li><a href="/excel/">From Excel</a></li>
+        <li><a href="/features/">Designer</a></li>
+        <li><a href="/vba/">Code</a></li>
+        <li><a href="/compare/">Compare</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/guides/" aria-current="page">Guides</a></li>
       </ul>
     </nav>
-    <a class="btn btn-light" href="https://app.webaccessbuilder.com/signup" data-signup data-hit="signup">Start free</a>
+    <a class="btn btn-light" href="https://demo.webaccessbuilder.com" data-demo-link data-hit="demo" target="_blank" rel="noopener">Try the demo</a>
   </div>
 </header>
 `;
@@ -162,11 +163,12 @@ const head = (title, description, canonical) => `<!doctype html>
 const foot = `
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <p class="wordmark wordmark-small"><img src="/img/brand/logo-white.svg" alt="Web Access Builder" width="197" height="20"></p>
-    <p>© 2026 Simon Wilson. Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Web Access Builder is an independent product and isn't affiliated with or endorsed by Microsoft.</p>
-    <p class="footer-links"><a href="/features/">Features</a> <a href="/vba/">Visual Basic</a> <a href="/python/">Python</a> <a href="/excel/">From Excel</a> <a href="/access/">From Access</a> <a href="/pricing/">Pricing</a> <a href="/screenshots/">Screenshots</a> <a href="/guides/">Guides</a> <a href="/features/#suggest">Suggest a feature</a> <a href="/pricing/#contact">Contact</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></p>
+    <p class="wordmark wordmark-small"><img src="/img/brand/logo-white.svg" alt="Tabila" width="103" height="24"></p>
+    <p>© 2026 Simon Wilson. Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Tabila is an independent product and isn't affiliated with or endorsed by Microsoft.</p>
+    <p class="footer-links"><a href="/access/">From Access</a> <a href="/excel/">From Excel</a> <a href="/features/">Designer</a> <a href="/vba/">Visual Basic</a> <a href="/python/">Python and JavaScript</a> <a href="/compare/">Compare</a> <a href="/pricing/">Pricing</a> <a href="/screenshots/">Screenshots</a> <a href="/guides/">Guides</a> <a href="/features/#suggest">Suggest a feature</a> <a href="/pricing/#contact">Contact</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></p>
   </div>
 </footer>
+<script src="/js/menu.js" defer></script>
 <script src="/js/admin-link.js" defer></script>
 </body>
 </html>
@@ -202,12 +204,12 @@ function indexPage() {
         <h2><a href="/guides/${g.slug}/">${esc(g.title)}</a></h2>
         <p>${esc(g.blurb)}</p>
       </li>`).join('');
-  return head('Guides', 'How to use Web Access Builder: the user guide, the programmer\'s guide, code by example, and how it compares with Microsoft Access.', '/guides/') + `
+  return head('Guides', 'How to use Tabila: the user guide, the programmer\'s guide, code by example, and how it compares with Microsoft Access.', '/guides/') + `
 <main id="main" class="guides-index">
   <div class="wrap">
     <div class="section-head">
       <h1>Guides</h1>
-      <p>They assume you know Microsoft Access, and say where Web Access Builder works differently.</p>
+      <p>They assume you know Microsoft Access, and say where Tabila works differently.</p>
     </div>
     <ul class="guide-cards">${items}
     </ul>

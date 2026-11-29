@@ -3,22 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pricing: try it free, then pay once. Runtimes are free | Web Access Builder</title>
-<meta name="description" content="Try Web Access Builder free in the demo, with no sign-up. Desktop is £99 and Server is £495, each paid once for each Admin, with no subscription. The people who use what you build pay nothing.">
-<meta property="og:title" content="Pricing: try it free, then pay once. Runtimes are free | Web Access Builder">
-<meta property="og:description" content="Try Web Access Builder free in the demo, with no sign-up. Desktop is £99 and Server is £495, each paid once for each Admin, with no subscription. The people who use what you build pay nothing.">
+<title>Pricing: try it free, then pay once. Runtimes are free | Tabila</title>
+<meta name="description" content="Try Tabila free in the demo, with no sign-up. Desktop is £99 and Server is £495, each paid once for each Admin, with no subscription. The people who use what you build pay nothing.">
+<meta property="og:title" content="Pricing: try it free, then pay once. Runtimes are free | Tabila">
+<meta property="og:description" content="Try Tabila free in the demo, with no sign-up. Desktop is £99 and Server is £495, each paid once for each Admin, with no subscription. The people who use what you build pay nothing.">
 <meta property="og:image" content="https://webaccessbuilder.com/img/og.png">
 <meta property="og:url" content="https://webaccessbuilder.com/pricing/">
 <link rel="canonical" href="https://webaccessbuilder.com/pricing/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1f4e3d">
+<meta name="theme-color" content="#0f172a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/brand/logo-mark-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/img/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
@@ -26,13 +25,15 @@
 
 <header class="titlebar">
   <div class="titlebar-inner">
-    <a class="wordmark" href="/"><img src="/img/brand/logo-white.svg" alt="Web Access Builder" width="256" height="26"></a>
-    <nav aria-label="Main">
+    <a class="wordmark" href="/"><img src="/img/brand/logo-white.svg" alt="Tabila" width="129" height="30"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
+    <nav id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="/features/">Features</a></li>
-        <li><a href="/vba/">Visual Basic</a></li>
-        <li><a href="/excel/">From Excel</a></li>
         <li><a href="/access/">From Access</a></li>
+        <li><a href="/excel/">From Excel</a></li>
+        <li><a href="/features/">Designer</a></li>
+        <li><a href="/vba/">Code</a></li>
+        <li><a href="/compare/">Compare</a></li>
         <li><a href="/pricing/" aria-current="page">Pricing</a></li>
         <li><a href="/guides/">Guides</a></li>
       </ul>
@@ -46,7 +47,7 @@
 <section class="pagehead" aria-labelledby="page-title">
   <div class="wrap">
     <h1 id="page-title">Pricing</h1>
-    <p class="lede">Build for nothing. Pay once when it's ready to share. The people who use it never pay.</p>
+    <p class="lede">Try it free in the demo. Pay once for each person who designs. The people who use what you build never pay.</p>
   </div>
 </section>
 
@@ -82,7 +83,7 @@
 <li>Linked tables on SQL Server, PostgreSQL and MySQL</li>
           <li>No limit on records</li>
         </ul>
-        <p class="plan-cta"><a class="btn btn-ghost" href="/pricing/#contact">Tell me when it's ready</a></p>
+        <p class="plan-cta"><a class="btn btn-ghost" href="/pricing/?notify=desktop#contact">Tell me when it's ready</a></p>
       </article>
       <article class="plan">
         <h3>Server <span class="pill pill-soon">Coming soon</span></h3>
@@ -95,10 +96,11 @@
           <li>Your data stays in your own account</li>
 <li>Linked tables on SQL Server, PostgreSQL and MySQL</li>
         </ul>
-        <p class="plan-cta"><a class="btn btn-ghost" href="/pricing/#contact">Tell me when it's ready</a></p>
+        <p class="plan-cta"><a class="btn btn-ghost" href="/pricing/?notify=server#contact">Tell me when it's ready</a></p>
       </article>
     </div>
     <p class="plan-note"><strong>Runtimes are free.</strong> You pay once for each Admin, the people who design. The people who use what you build, on the desktop or on the web, need no licence, however many they are.</p>
+    <p class="plan-note"><strong>A worked example.</strong> Two designers and 25 colleagues who use the app: £198 with Desktop, or £990 with Server. The 25 colleagues add nothing. With Server, hosting is billed separately by bunny.net.</p>
     <p class="plan-note">Desktop is for Windows first. <a href="#compare">Compare the three</a>.</p>
   </div>
 </section>
@@ -158,7 +160,11 @@
       </details>
       <details>
         <summary>When can I buy Desktop or Server?</summary>
-        <p>Soon. Both are being finished and tested. <a href="#contact">Leave your email</a> and we'll tell you the day each is ready. Meanwhile the demo has every design tool to try.</p>
+        <p>Soon. Both are being finished and tested. <a href="/pricing/?notify=both#contact">Ask to be told</a> and we'll email you once, the day each is ready. Meanwhile the demo has every design tool to try.</p>
+      </details>
+      <details>
+        <summary>What else might cost money?</summary>
+        <p>With Server, the hosting in your own bunny.net account. If you switch on the AI assistant, its use is paid to Anthropic with your own key. Terms for updates and support will be published before either edition goes on sale.</p>
       </details>
     </div>
   </div>
@@ -168,7 +174,7 @@
   <div class="wrap request-grid">
     <div class="request-intro">
       <h2 id="contact-title">Get in touch</h2>
-      <p>Want to know when Desktop or Server is ready, or have a question about them? Write here and you'll get a reply by email from the person who built it.</p>
+      <p>Ask to be told when Desktop or Server is ready, or ask a question. You'll hear back by email from the person who built it, and a release notice is sent once, when that edition is ready.</p>
     </div>
     <form class="accform" id="request-form" action="/api/request" method="post" novalidate>
       <div class="accform-section">Form Header</div>
@@ -177,6 +183,13 @@
       </div>
       <div class="accform-section">Detail</div>
       <div class="accform-detail">
+        <fieldset class="accform-choice">
+          <legend>What would you like?</legend>
+          <label><input type="radio" name="intent" value="desktop"> Tell me when Desktop is ready</label>
+          <label><input type="radio" name="intent" value="server"> Tell me when Server is ready</label>
+          <label><input type="radio" name="intent" value="both"> Tell me when both are ready</label>
+          <label><input type="radio" name="intent" value="question" checked> Ask a question</label>
+        </fieldset>
         <div class="field">
           <label for="f-name">Your name</label>
           <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
@@ -186,7 +199,7 @@
           <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200">
         </div>
         <div class="field field-wide">
-          <label for="f-msg">Your message</label>
+          <label for="f-msg">Your message (optional)</label>
           <textarea id="f-msg" name="message" rows="5" maxlength="4000"></textarea>
         </div>
         <div class="field hp" aria-hidden="true">
@@ -207,13 +220,14 @@
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <p class="wordmark wordmark-small"><img src="/img/brand/logo-white.svg" alt="Web Access Builder" width="197" height="20"></p>
-    <p>© 2026 Simon Wilson. Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Web Access Builder is an independent product and isn't affiliated with or endorsed by Microsoft.</p>
-    <p class="footer-links"><a href="/features/">Features</a> <a href="/vba/">Visual Basic</a> <a href="/python/">Python</a> <a href="/excel/">From Excel</a> <a href="/access/">From Access</a> <a href="/pricing/">Pricing</a> <a href="/screenshots/">Screenshots</a> <a href="/guides/">Guides</a> <a href="/features/#suggest">Suggest a feature</a> <a href="/pricing/#contact">Contact</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></p>
+    <p class="wordmark wordmark-small"><img src="/img/brand/logo-white.svg" alt="Tabila" width="103" height="24"></p>
+    <p>© 2026 Simon Wilson. Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Tabila is an independent product and isn't affiliated with or endorsed by Microsoft.</p>
+    <p class="footer-links"><a href="/access/">From Access</a> <a href="/excel/">From Excel</a> <a href="/features/">Designer</a> <a href="/vba/">Visual Basic</a> <a href="/python/">Python and JavaScript</a> <a href="/compare/">Compare</a> <a href="/pricing/">Pricing</a> <a href="/screenshots/">Screenshots</a> <a href="/guides/">Guides</a> <a href="/features/#suggest">Suggest a feature</a> <a href="/pricing/#contact">Contact</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></p>
   </div>
 </footer>
 
 <script src="/js/site.js" defer></script>
+<script src="/js/menu.js" defer></script>
 <script src="/js/admin-link.js" defer></script>
 </body>
 </html>

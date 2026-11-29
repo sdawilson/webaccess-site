@@ -1,10 +1,10 @@
-// webaccess marketing site: Bunny Edge Script (standalone).
+// Tabila marketing site (formerly Web Access Builder): Bunny Edge Script (standalone).
 //
 // GET  /...           serves the site's files from the storage zone, under site/
 // POST /api/request   saves a "get in touch" message to the storage zone, under requests/,
-//                     and emails a notification if RESEND_API_KEY is set
-// POST /api/feature   saves a "suggest a feature" form to the storage zone, under features/,
-//                     and emails a notification in the same way
+//                     with what was asked for (intent: desktop, server, both or question)
+// POST /api/feature   saves a "suggest a feature" form to the storage zone, under features/
+//                     Nothing is emailed: messages stay in the storage zone (no third-party mail service).
 // POST /api/admin/*   the private admin page's view of both (see "admin" below)
 //
 // The script is the origin for its pull zone, so the CDN caches the files it serves
@@ -14,12 +14,9 @@
 //   STORAGE_ZONE     storage zone name, e.g. webaccess-site
 //   STORAGE_HOST     storage endpoint for the zone's main region (default storage.bunnycdn.com;
 //                    e.g. uk.storage.bunnycdn.com for London)
-//   NOTIFY_TO        optional: email address for new requests
-//   NOTIFY_FROM      optional: sender for that email, on a domain verified with Resend
 // Secrets:
 //   STORAGE_KEY      the storage zone's password (FTP & API Access)
 //   ADMIN_PASSWORD   optional: the password for the /admin page; without it the admin API is off
-//   RESEND_API_KEY   optional: Resend API key, to send the notification email
 
 import * as BunnySDK from "https://esm.sh/@bunny.net/edgescript-sdk@0.13.0";
 import process from "node:process";
@@ -195,21 +192,9 @@ async function store(prefix: string, request: Request, data: Record<string, unkn
   return record as Record<string, string>;
 }
 
-// Emails Simon about a new record, if Resend is set up (see the top of this file).
-async function notify(subject: string, lines: string[], replyTo: string): Promise<void> {
-  const key = env("RESEND_API_KEY");
-  const to = env("NOTIFY_TO");
-  const from = env("NOTIFY_FROM");
-  if (!key || !to || !from) return;
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], ...(replyTo ? { reply_to: replyTo } : {}), subject, text: lines.join("\n") }),
-  });
-  if (!res.ok) throw new Error(`Resend returned ${res.status}: ${await res.text().catch(() => "")}`);
-}
-
-const REQUEST_FIELDS: Record<string, number> = { name: 100, email: 200, organisation: 150, users: 40, existing: 60, message: 4000 };
+const REQUEST_FIELDS: Record<string, number> = { name: 100, email: 200, intent: 20, organisation: 150, users: 40, existing: 60, message: 4000 };
+// What the person asked for: to be told when an edition is ready, or a question.
+const INTENTS = ["desktop", "server", "both", "question"];
 
 async function saveRequest(request: Request): Promise<Response> {
   const raw = await readForm(request);
@@ -219,22 +204,11 @@ async function saveRequest(request: Request): Promise<Response> {
   for (const [k, max] of Object.entries(REQUEST_FIELDS)) data[k] = clean(raw[k], max);
   if (!data.name) return json(400, { error: "Enter your name." });
   if (!EMAIL.test(data.email)) return json(400, { error: "Enter an email address we can reply to." });
+  if (!INTENTS.includes(data.intent)) data.intent = "question";
   if (tooMany(clientOf(request))) return json(429, { error: "Too many messages from here." });
 
   const r = await store(REQUEST_PREFIX, request, data);
   if (r instanceof Response) return r;
-  await notify(`Web Access Builder message: ${r.organisation || r.name}`, [
-    `Name: ${r.name}`,
-    `Email: ${r.email}`,
-    `Organisation: ${r.organisation || "-"}`,
-    `Users: ${r.users || "-"}`,
-    `Starting from: ${r.existing || "-"}`,
-    `Country: ${r.country || "-"}`,
-    "",
-    r.message || "(no message)",
-    "",
-    `Saved as ${REQUEST_PREFIX}/…/${r.id}.json in the storage zone.`,
-  ], r.email).catch((err) => console.error("Notification failed:", err));
   return json(200, { ok: true });
 }
 
@@ -254,19 +228,6 @@ async function saveFeature(request: Request): Promise<Response> {
 
   const r = await store(FEATURE_PREFIX, request, data);
   if (r instanceof Response) return r;
-  await notify(`Web Access Builder feature suggestion: ${r.feature.split("\n")[0].slice(0, 60)}`, [
-    `Area: ${r.area || "-"}`,
-    `From: ${r.name || "(no name)"}${r.email ? ` <${r.email}>` : ""}`,
-    `Country: ${r.country || "-"}`,
-    "",
-    "The feature:",
-    r.feature,
-    "",
-    "How they'd use it:",
-    r.use || "(not said)",
-    "",
-    `Saved as ${FEATURE_PREFIX}/…/${r.id}.json in the storage zone.`,
-  ], r.email).catch((err) => console.error("Notification failed:", err));
   return json(200, { ok: true });
 }
 

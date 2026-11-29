@@ -1,14 +1,14 @@
 # Terms of use
 
-Updated 26 November 2026.
+Updated 29 November 2026.
 
 ## 1. Who we are
 
-Web Access Builder is provided by Simon Wilson, trading in his own name, of 7 Hardwick Mews, Woburn Sands, MK17 8QU ("we", "us"). You can reach us at webaccessbuilder@gmail.com or through the contact form at webaccessbuilder.com/pricing/#contact.
+Tabila (formerly Web Access Builder) is provided by Simon Wilson, trading in his own name, of 7 Hardwick Mews, Woburn Sands, MK17 8QU ("we", "us"). You can reach us at webaccessbuilder@gmail.com or through the contact form at webaccessbuilder.com/pricing/#contact.
 
 ## 2. What these terms cover
 
-These terms apply when you use this website, webaccessbuilder.com, and the demo at demo.webaccessbuilder.com. By using them you agree to these terms. Web Access Builder is made for business use.
+These terms apply when you use this website, webaccessbuilder.com, and the demo at demo.webaccessbuilder.com. By using them you agree to these terms. Tabila is made for business use.
 
 Desktop and Server aren't on sale yet. Each will come with its own licence terms, which you'll see before you buy.
 
@@ -16,7 +16,7 @@ Free accounts are no longer offered. If you opened one before 27 November 2026, 
 
 ## 3. The demo
 
-- The demo is for trying Web Access Builder out. It gives you your own temporary copy of a sample database, with the design tools.
+- The demo is for trying Tabila out. It gives you your own temporary copy of a sample database, with the design tools.
 - Nothing is kept. Your copy, and anything you put in it, is deleted when you end the demo, after 30 minutes without use, or after two hours.
 - Don't put real personal data, confidential information, or anything you can't afford to lose into it.
 - The demo includes a few AI requests, for Explain Error and Fix Error, provided using Anthropic's Claude. What they produce can be wrong.
@@ -30,9 +30,9 @@ Free accounts are no longer offered. If you opened one before 27 November 2026, 
 
 ## 5. Our content and name
 
-The website, the demo, the software, the guides, the videos and the sample database are ours. You may use them to find out about Web Access Builder and to try it.
+The website, the demo, the software, the guides, the videos and the sample database are ours. You may use them to find out about Tabila and to try it.
 
-Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Web Access Builder is an independent product, not affiliated with or endorsed by Microsoft.
+Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Tabila is an independent product, not affiliated with or endorsed by Microsoft.
 
 ## 6. Our responsibility to you
 
@@ -57,6 +57,8 @@ We may update these terms. The date at the top shows when they last changed.
 ---
 
 ## Notes for the reviewer
+
+0. **29 Nov:** the product is renamed Tabila (formerly Web Access Builder). The addresses and the contact email are unchanged for now.
 
 1. **The provider is Simon Wilson in his own name** (decided 12 Nov), so liability is personal. Worth advice on whether the £100 cap in section 6 is enough, on insurance, and on what a sole trader must show on a website (name and a postal address).
 2. **Changed 26 Nov** (Simon): free hosted accounts are withdrawn, and the hosted app keeps only Simon's own databases and the demo. Desktop and Server are the products, both still "coming soon". At Simon's choice these short terms for the website and the demo replace the account terms (version 2026-11, which sign-up recorded). That version is in this file's history in the `webaccess-site` repository, at commit `7f6d6ef`, for anyone who opened an account before.

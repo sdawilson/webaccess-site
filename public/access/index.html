@@ -3,22 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>An Access alternative on the web, with PivotTables, PivotCharts and VBA | Web Access Builder</title>
+<title>An Access alternative on the web, with PivotTables, PivotCharts and VBA | Tabila</title>
 <meta name="description" content="Built for people who know Microsoft Access: tables, queries, forms, reports, macros and VBA in a web browser, with PivotTable and PivotChart views back, and an import for your .accdb.">
-<meta property="og:title" content="An Access alternative on the web, with PivotTables, PivotCharts and VBA | Web Access Builder">
+<meta property="og:title" content="An Access alternative on the web, with PivotTables, PivotCharts and VBA | Tabila">
 <meta property="og:description" content="Built for people who know Microsoft Access: tables, queries, forms, reports, macros and VBA in a web browser, with PivotTable and PivotChart views back, and an import for your .accdb.">
 <meta property="og:image" content="https://webaccessbuilder.com/img/og.png">
 <meta property="og:url" content="https://webaccessbuilder.com/access/">
 <link rel="canonical" href="https://webaccessbuilder.com/access/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1f4e3d">
+<meta name="theme-color" content="#0f172a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/brand/logo-mark-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/img/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
@@ -26,13 +25,15 @@
 
 <header class="titlebar">
   <div class="titlebar-inner">
-    <a class="wordmark" href="/"><img src="/img/brand/logo-white.svg" alt="Web Access Builder" width="256" height="26"></a>
-    <nav aria-label="Main">
+    <a class="wordmark" href="/"><img src="/img/brand/logo-white.svg" alt="Tabila" width="129" height="30"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
+    <nav id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="/features/">Features</a></li>
-        <li><a href="/vba/">Visual Basic</a></li>
-        <li><a href="/excel/">From Excel</a></li>
         <li><a href="/access/" aria-current="page">From Access</a></li>
+        <li><a href="/excel/">From Excel</a></li>
+        <li><a href="/features/">Designer</a></li>
+        <li><a href="/vba/">Code</a></li>
+        <li><a href="/compare/">Compare</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/guides/">Guides</a></li>
       </ul>
@@ -45,12 +46,13 @@
 
 <section class="pagehead" aria-labelledby="page-title">
   <div class="wrap">
-    <h1 id="page-title">Coming from Access</h1>
-    <p class="lede">Web Access Builder is an independent product, built for people who know Microsoft Access. Tables, queries, forms, reports, macros and VBA, in a browser, with nothing to install, and with the PivotTable and PivotChart views that Access dropped.</p>
+    <h1 id="page-title">Bring your Access application to the web</h1>
+    <p class="lede">Tabila is an independent product for people who know Microsoft Access. Your tables, queries, forms, reports, macros and VBA come across as objects you can open in the designers, read and change, in a browser or on your desktop.</p>
     <p class="hero-actions">
       <a class="btn btn-primary" href="https://demo.webaccessbuilder.com" data-demo-link data-hit="demo" target="_blank" rel="noopener">Try the demo, no sign-up</a>
-      <a class="btn btn-ghost" href="/pricing/#contact">Tell me when it's ready</a>
+      <a class="btn btn-ghost" href="/pricing/?notify=both#contact">Tell me when it's ready</a>
     </p>
+    <p class="hero-note">Two steps: import the .accdb or .mdb for its tables, relationships and queries; run the <a href="https://app.webaccessbuilder.com/downloads/WebAccessExport.bas">export module</a> in Access for its forms, reports, macros and VBA. <a href="#migrate">How it works</a></p>
   </div>
 </section>
 
@@ -60,10 +62,10 @@
       <h2 id="lost-title">What Access lost, and never had</h2>
       <p>Access is still the quickest way to build a database application. These are the places it stopped, with what you get here.</p>
     </div>
-    <div class="datasheet-scroll" tabindex="0" role="region" aria-label="Where Access stops, and what Web Access Builder does">
+    <div class="datasheet-scroll" tabindex="0" role="region" aria-label="Where Access stops, and what Tabila does">
       <table class="datasheet datasheet-dark stack">
         <thead>
-          <tr><th class="sel" aria-hidden="true"></th><th scope="col">In Access</th><th scope="col">In Web Access Builder</th></tr>
+          <tr><th class="sel" aria-hidden="true"></th><th scope="col">In Access</th><th scope="col">In Tabila</th></tr>
         </thead>
         <tbody>
           <tr><td class="sel" aria-hidden="true"></td><td>PivotTable and PivotChart views were removed in Access 2013 (<a href="https://support.microsoft.com/en-us/office/discontinued-features-and-modified-functionality-in-access-2013-bc006fc3-5b48-499e-8c7d-9a2dfef68e2f" rel="noopener" target="_blank">Microsoft</a>)</td><td>Both are back as views of any form: drag fields to rows, columns and totals, and group dates by year, quarter or month</td></tr>
@@ -86,10 +88,10 @@
       <h2 id="familiar-title">What you'll recognise</h2>
       <p>The objects, the views and the way of working are the ones you're used to. Only the ribbon has gone: its commands are on a rail and a command bar.</p>
     </div>
-    <div class="datasheet-scroll" tabindex="0" role="region" aria-label="Access compared with Web Access Builder">
+    <div class="datasheet-scroll" tabindex="0" role="region" aria-label="Access compared with Tabila">
       <table class="datasheet stack">
         <thead>
-          <tr><th class="sel" aria-hidden="true"></th><th scope="col">In Access</th><th scope="col">In Web Access Builder</th></tr>
+          <tr><th class="sel" aria-hidden="true"></th><th scope="col">In Access</th><th scope="col">In Tabila</th></tr>
         </thead>
         <tbody>
           <tr><td class="sel" aria-hidden="true"></td><th scope="row">Navigation Pane</th><td>The same pane down the left: Tables, Queries, Forms, Reports, Macros and Modules, with a search box, and Rename and Copy on the right-click menu</td></tr>
@@ -126,10 +128,10 @@
       <h2 id="web-title">What changes when it's on the web</h2>
       <p>You design the same way. What's different is everything after that: getting it to people, keeping them up to date, and keeping the data safe.</p>
     </div>
-    <div class="datasheet-scroll" tabindex="0" role="region" aria-label="Desktop Access compared with Web Access Builder">
+    <div class="datasheet-scroll" tabindex="0" role="region" aria-label="Desktop Access compared with Tabila">
       <table class="datasheet datasheet-dark stack">
         <thead>
-          <tr><th class="sel" aria-hidden="true"></th><th scope="col">With desktop Access</th><th scope="col">With Web Access Builder</th></tr>
+          <tr><th class="sel" aria-hidden="true"></th><th scope="col">With desktop Access</th><th scope="col">With Tabila</th></tr>
         </thead>
         <tbody>
           <tr><td class="sel" aria-hidden="true"></td><td>Install Access or the Runtime on every PC</td><td>Open a link in any modern browser, on Windows, Mac or a tablet</td></tr>
@@ -178,8 +180,8 @@
     </div>
     <ol class="steps">
       <li><h3>Import tables and queries</h3><p>Open your .accdb or .mdb in Import Objects. Tables keep their fields, data types, calculated fields and AutoNumber values; queries are rebuilt from the database's own design; relationships come with the tables. With Desktop or Server, links to SQL Server, PostgreSQL and MySQL come across as linked tables, and pass-through queries with them.</p></li>
-      <li><h3>Bring in forms, reports, macros and code</h3><p>Run our export module once in Access. It writes your forms, reports, macros and modules out to a folder and changes nothing. Import the folder, and each form and report comes with its layout, its code and its macros, with a list of anything that couldn't come across.</p></li>
-      <li><h3>Check the code</h3><p>Compile shows what needs changing, such as file access or a <code>Declare</code> that a web page can't do. The References your code uses are ticked for you.</p></li>
+      <li><h3>Bring in forms, reports, macros and code</h3><p>Run our <a href="https://app.webaccessbuilder.com/downloads/WebAccessExport.bas">export module</a> once in desktop Access. It writes your forms, reports, macros and modules out to a folder and changes nothing. Import the folder, and each form and report comes with its layout, its code and its macros, with a list of anything that couldn't come across.</p></li>
+      <li><h3>Check the code</h3><p>Compile shows what needs changing: a <code>Declare</code> for a Windows DLL, Office automation with <code>CreateObject("Excel.Application")</code>, or file access a web page can't do. The References your code uses are ticked for you.</p></li>
       <li><h3>Share it</h3><p>Invite people by email from File &gt; Share, as a User or a Guest. They open your database from the link, in the runtime, which is free however many people use it.</p></li>
     </ol>
     <figure class="shot shot-plain">
@@ -197,7 +199,7 @@
     <div class="faq-list">
       <details>
         <summary>Is this Microsoft Access?</summary>
-        <p>No. Web Access Builder is an independent product that works the way Access does. It runs in a browser, doesn't need Access installed, and isn't made by or connected with Microsoft.</p>
+        <p>No. Tabila is an independent product that works the way Access does. It runs in a browser, doesn't need Access installed, and isn't made by or connected with Microsoft.</p>
       </details>
       <details>
         <summary>Can I open my .accdb file in it?</summary>
@@ -219,11 +221,11 @@
   <div class="wrap cta-inner">
     <div>
       <h2>Bring a database across and see</h2>
-      <p>In the demo, with no sign-up: import an .accdb of up to 10 MB and open its forms, reports and code in the browser.</p>
+      <p>Try the sample, or import tables and queries from your own Access file, up to 10 MB. To bring forms, reports, macros and VBA, follow <a href="#migrate">the Access export steps</a>.</p>
     </div>
     <p class="hero-actions">
       <a class="btn btn-primary" href="https://demo.webaccessbuilder.com" data-demo-link data-hit="demo" target="_blank" rel="noopener">Try the demo, no sign-up</a>
-      <a class="btn btn-ghost" href="/pricing/#contact">Tell me when it's ready</a>
+      <a class="btn btn-ghost" href="/pricing/?notify=both#contact">Tell me when it's ready</a>
     </p>
   </div>
 </section>
@@ -232,13 +234,14 @@
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <p class="wordmark wordmark-small"><img src="/img/brand/logo-white.svg" alt="Web Access Builder" width="197" height="20"></p>
-    <p>© 2026 Simon Wilson. Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Web Access Builder is an independent product and isn't affiliated with or endorsed by Microsoft.</p>
-    <p class="footer-links"><a href="/features/">Features</a> <a href="/vba/">Visual Basic</a> <a href="/python/">Python</a> <a href="/excel/">From Excel</a> <a href="/access/">From Access</a> <a href="/pricing/">Pricing</a> <a href="/screenshots/">Screenshots</a> <a href="/guides/">Guides</a> <a href="/features/#suggest">Suggest a feature</a> <a href="/pricing/#contact">Contact</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></p>
+    <p class="wordmark wordmark-small"><img src="/img/brand/logo-white.svg" alt="Tabila" width="103" height="24"></p>
+    <p>© 2026 Simon Wilson. Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Tabila is an independent product and isn't affiliated with or endorsed by Microsoft.</p>
+    <p class="footer-links"><a href="/access/">From Access</a> <a href="/excel/">From Excel</a> <a href="/features/">Designer</a> <a href="/vba/">Visual Basic</a> <a href="/python/">Python and JavaScript</a> <a href="/compare/">Compare</a> <a href="/pricing/">Pricing</a> <a href="/screenshots/">Screenshots</a> <a href="/guides/">Guides</a> <a href="/features/#suggest">Suggest a feature</a> <a href="/pricing/#contact">Contact</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></p>
   </div>
 </footer>
 
 <script src="/js/site.js" defer></script>
+<script src="/js/menu.js" defer></script>
 <script src="/js/admin-link.js" defer></script>
 </body>
 </html>

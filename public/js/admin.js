@@ -146,14 +146,14 @@ function counts() {
 
 function detailRows(item, kind) {
   const rows = kind === 'requests'
-    ? [['Organisation', item.organisation], ['Users', item.users], ['Starting from', item.existing], ['Country', item.country]]
+    ? [['Asked for', ({ desktop: 'Tell me when Desktop is ready', server: 'Tell me when Server is ready', both: 'Tell me when both are ready', question: 'A question' })[item.intent] || ''], ['Organisation', item.organisation], ['Users', item.users], ['Starting from', item.existing], ['Country', item.country]]
     : [['Part of the app', item.area], ['Country', item.country]];
   return rows.filter(([, v]) => v).map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)));
 }
 
 function card(item, kind) {
   const who = item.name || (kind === 'features' ? 'Anonymous' : '');
-  const subject = kind === 'requests' ? 'Your Web Access Builder test instance' : 'Your Web Access Builder feature suggestion';
+  const subject = kind === 'requests' ? 'Your Tabila test instance' : 'Your Tabila feature suggestion';
   const replied = el('input', { type: 'checkbox', checked: !!item.replied, 'aria-label': `Replied to ${who}` });
   const note = el('input', { type: 'text', class: 'input note', value: item.note || '', placeholder: 'Note (only you see this)', maxlength: '2000', 'aria-label': 'Note' });
   const saved = el('span', { class: 'saved', role: 'status', 'aria-live': 'polite' });

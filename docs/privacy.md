@@ -1,10 +1,10 @@
 # Privacy policy
 
-Updated 26 November 2026.
+Updated 29 November 2026.
 
 ## Who we are
 
-Web Access Builder is provided by Simon Wilson, trading in his own name, of 7 Hardwick Mews, Woburn Sands, MK17 8QU. We're the controller of the personal information described here.
+Tabila (formerly Web Access Builder) is provided by Simon Wilson, trading in his own name, of 7 Hardwick Mews, Woburn Sands, MK17 8QU. We're the controller of the personal information described here.
 
 To ask about your information, email webaccessbuilder@gmail.com or use the contact form at webaccessbuilder.com/pricing/#contact.
 
@@ -29,7 +29,7 @@ We don't sell your information, show adverts, or send marketing email unless you
 
 ## The website
 
-webaccessbuilder.com sets no cookies and uses no analytics service. We keep a daily count of page views and of clicks on the demo. The count holds no IP address and nothing about any one visitor.
+webaccessbuilder.com sets no cookies and uses no analytics service. Its fonts are served from the site itself, not from Google. We keep a daily count of page views and of clicks on the demo. The count holds no IP address and nothing about any one visitor.
 
 The videos on the site are played from Bunny Stream, which receives your IP address in order to deliver them.
 
@@ -56,7 +56,7 @@ You can download any database at any time, and ask us to close the account, whic
 | Brevo (Sendinblue SAS, France) | Emails to account holders | EU |
 | Google | The mailbox for webaccessbuilder@gmail.com, if you email us, and our replies | Worldwide |
 
-Each works for us under a contract. Where information leaves the UK, it goes to a country the UK treats as giving adequate protection, or under the UK's approved contract terms. We'd also disclose information if the law required it, or to a successor if Web Access Builder changed hands.
+Each works for us under a contract. Where information leaves the UK, it goes to a country the UK treats as giving adequate protection, or under the UK's approved contract terms. We'd also disclose information if the law required it, or to a successor if Tabila changed hands.
 
 ## How long we keep it
 
@@ -86,21 +86,23 @@ Contact us; we'll reply within one month. There's no charge.
 
 If you're unhappy with how we've handled your information, you can complain to the Information Commissioner's Office at ico.org.uk. We'd appreciate the chance to put it right first.
 
-If your information is in a database that someone else built with Web Access Builder, please contact them: they decide what's held and why.
+If your information is in a database that someone else built with Tabila, please contact them: they decide what's held and why.
 
 ## Who it's for
 
-Web Access Builder is made for business use. The website and the demo aren't meant for children, and we don't knowingly collect information about them.
+Tabila is made for business use. The website and the demo aren't meant for children, and we don't knowingly collect information about them.
 
 ## Changes
 
 We'll post any change here with its date.
 
-Last updated: 26 November 2026.
+Last updated: 29 November 2026.
 
 ---
 
 ## Notes for the reviewer
+
+0. **29 Nov:** the product is renamed Tabila (formerly Web Access Builder); the website's fonts are self-hosted, and the contact form's optional email forwarding through Resend has been removed from the site's code, so messages stay in Bunny storage only.
 
 1. **Contact details.** The controller is Simon Wilson in his own name, reached at webaccessbuilder@gmail.com (decided 12 Nov).
 2. **Changed 26 Nov** (Simon): free hosted accounts withdrawn; the hosted app keeps only Simon's own databases and the demo. This policy now covers the website, the demo and messages, with a section for any account opened before. The earlier version is in this file's history at commit `7f6d6ef`.

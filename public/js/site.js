@@ -1,4 +1,4 @@
-// Web Access Builder site: the screen gallery (driven by an Access-style record navigator),
+// Tabila site: the screen gallery (driven by an Access-style record navigator),
 // the view switchers on each feature, the request form, and the optional Bunny Stream video.
 
 // ---------- settings ----------
@@ -6,7 +6,6 @@
 const STREAM_LIBRARY_ID = '803383';
 const STREAM_VIDEO_ID = 'b6b813e4-94dd-4beb-82b5-bb50348ba264'; // the narrated tour (v4, 16 Nov 2026: adds queries, reports and the assistant; ends with Start free; 2:31)
 // Where "Start free" goes: the app's sign-up page.
-const SIGNUP_URL = 'https://app.webaccessbuilder.com/signup';
 // The demo: set this to the demo instance's address (e.g. 'https://demo.webaccessbuilder.com')
 // to show the "Open the demo" buttons; until then the page offers a test instance instead.
 const DEMO_URL = 'https://demo.webaccessbuilder.com';
@@ -182,6 +181,9 @@ document.querySelectorAll('[data-views]').forEach((fig) => {
 const form = document.getElementById('request-form');
 if (form) {
   const status = document.getElementById('form-status');
+  const want = new URLSearchParams(location.search).get('notify');
+  const pick = want && form.querySelector(`input[name="intent"][value="${CSS.escape(want)}"]`);
+  if (pick) pick.checked = true;
   const say = (msg, kind) => { status.textContent = msg; status.className = `form-status ${kind || ''}`; };
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -199,7 +201,8 @@ if (form) {
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error || 'The message could not be sent.');
       form.classList.add('sent');
-      say(`Message sent. We'll reply to ${data.email.trim()}.`, 'ok');
+      const edition = { desktop: 'Desktop is', server: 'Server is', both: 'Desktop and Server are' }[data.intent];
+      say(edition ? `Thank you. We'll email ${data.email.trim()} once, when ${edition} ready.` : `Message sent. We'll reply to ${data.email.trim()}.`, 'ok');
       button.textContent = 'Sent';
     } catch (err) {
       button.disabled = false;
@@ -223,9 +226,9 @@ const embedVideo = (section, id, title) => {
 };
 if (STREAM_LIBRARY_ID) {
   const tour = document.getElementById('tour');
-  if (tour && STREAM_VIDEO_ID && !tour.dataset.streamId) embedVideo(tour, STREAM_VIDEO_ID, 'Web Access Builder in use');
+  if (tour && STREAM_VIDEO_ID && !tour.dataset.streamId) embedVideo(tour, STREAM_VIDEO_ID, 'Tabila in use');
   for (const section of document.querySelectorAll('section[data-stream-id]')) {
-    if (section.dataset.streamId) embedVideo(section, section.dataset.streamId, section.dataset.streamTitle || 'Web Access Builder');
+    if (section.dataset.streamId) embedVideo(section, section.dataset.streamId, section.dataset.streamTitle || 'Tabila');
   }
 }
 
@@ -277,7 +280,6 @@ if (DEMO_URL) {
 }
 
 // ---------- Start free ----------
-document.querySelectorAll('[data-signup]').forEach((a) => { a.href = SIGNUP_URL; });
 
 // ---------- counting visits ----------
 // One count for the page view, and one for each click on Start free or the demo. No cookie and
@@ -293,3 +295,4 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest && e.target.closest('[data-hit]');
   if (a && !navigator.webdriver && location.hostname !== 'localhost') count(a.dataset.hit);
 });
+

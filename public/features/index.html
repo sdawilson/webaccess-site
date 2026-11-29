@@ -3,22 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Features: worksheets, forms, reports, PivotTables and VBA | Web Access Builder</title>
-<meta name="description" content="Everything in Web Access Builder: worksheets on live data, tables and queries, linked SQL tables, forms, reports, PivotTables, PivotCharts, charts, macros, VBA with a debugger, an AI assistant, and sharing in a runtime.">
-<meta property="og:title" content="Features: worksheets, forms, reports, PivotTables and VBA | Web Access Builder">
-<meta property="og:description" content="Everything in Web Access Builder: worksheets on live data, tables and queries, linked SQL tables, forms, reports, PivotTables, PivotCharts, charts, macros, VBA with a debugger, an AI assistant, and sharing in a runtime.">
+<title>Features: worksheets, forms, reports, PivotTables and VBA | Tabila</title>
+<meta name="description" content="Everything in Tabila: worksheets on live data, tables and queries, linked SQL tables, forms, reports, PivotTables, PivotCharts, charts, macros, VBA with a debugger, an AI assistant, and sharing in a runtime.">
+<meta property="og:title" content="Features: worksheets, forms, reports, PivotTables and VBA | Tabila">
+<meta property="og:description" content="Everything in Tabila: worksheets on live data, tables and queries, linked SQL tables, forms, reports, PivotTables, PivotCharts, charts, macros, VBA with a debugger, an AI assistant, and sharing in a runtime.">
 <meta property="og:image" content="https://webaccessbuilder.com/img/og.png">
 <meta property="og:url" content="https://webaccessbuilder.com/features/">
 <link rel="canonical" href="https://webaccessbuilder.com/features/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1f4e3d">
+<meta name="theme-color" content="#0f172a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/brand/logo-mark-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/img/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
@@ -26,13 +25,15 @@
 
 <header class="titlebar">
   <div class="titlebar-inner">
-    <a class="wordmark" href="/"><img src="/img/brand/logo-white.svg" alt="Web Access Builder" width="256" height="26"></a>
-    <nav aria-label="Main">
+    <a class="wordmark" href="/"><img src="/img/brand/logo-white.svg" alt="Tabila" width="129" height="30"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
+    <nav id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="/features/" aria-current="page">Features</a></li>
-        <li><a href="/vba/">Visual Basic</a></li>
-        <li><a href="/excel/">From Excel</a></li>
         <li><a href="/access/">From Access</a></li>
+        <li><a href="/excel/">From Excel</a></li>
+        <li><a href="/features/" aria-current="page">Designer</a></li>
+        <li><a href="/vba/">Code</a></li>
+        <li><a href="/compare/">Compare</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/guides/">Guides</a></li>
       </ul>
@@ -49,7 +50,7 @@
     <p class="lede">A spreadsheet, a database, a form and report designer and a VBA editor, in one place, in a browser. This page has all of it, with screenshots of each part.</p>
     <p class="hero-actions">
       <a class="btn btn-primary" href="https://demo.webaccessbuilder.com" data-demo-link data-hit="demo" target="_blank" rel="noopener">Try the demo, no sign-up</a>
-      <a class="btn btn-ghost" href="/pricing/#contact">Tell me when it's ready</a>
+      <a class="btn btn-ghost" href="/pricing/?notify=both#contact">Tell me when it's ready</a>
     </p>
     <p class="jump"><a href="#sheets">Worksheets</a> <a href="#data">Tables and queries</a> <a href="#linked">Linked tables</a> <a href="#forms">Forms</a> <a href="#reports">Reports</a> <a href="#pivot">Pivots</a> <a href="#code">Code</a> <a href="#assistant">Assistant</a> <a href="#runtime">Sharing</a></p>
   </div>
@@ -221,7 +222,7 @@
   <div class="wrap feature-grid">
     <div class="feature-text">
       <h2 id="pivot-title">PivotTable and PivotChart, back again</h2>
-      <p>Access 2013 removed them. In Web Access Builder they're form views again: drag fields to rows, columns and totals, group dates by year, quarter or month, then switch to a chart of the same layout.</p>
+      <p>Access 2013 removed them. In Tabila they're form views again: drag fields to rows, columns and totals, group dates by year, quarter or month, then switch to a chart of the same layout.</p>
       <ul class="ticks">
         <li>Sum, Count, Average, Min, Max, StDev and Var, with subtotals and grand totals</li>
         <li>Show As a percentage of the row, column or grand total</li>
@@ -371,10 +372,10 @@
       <h2 id="all-in-one-title">Everything in one place</h2>
       <p>A web application usually means a database, a server, a front end, sign-in, hosting, and someone who understands all of them. Here it's one tool, and the skills are ones you may already have: a table, a formula, a form, a little VBA.</p>
     </div>
-    <div class="datasheet-scroll" tabindex="0" role="region" aria-label="What a web application usually needs, and what Web Access Builder gives you">
+    <div class="datasheet-scroll" tabindex="0" role="region" aria-label="What a web application usually needs, and what Tabila gives you">
       <table class="datasheet stack">
         <thead>
-          <tr><th class="sel" aria-hidden="true"></th><th scope="col">You'd usually need</th><th scope="col">In Web Access Builder</th></tr>
+          <tr><th class="sel" aria-hidden="true"></th><th scope="col">You'd usually need</th><th scope="col">In Tabila</th></tr>
         </thead>
         <tbody>
           <tr><td class="sel" aria-hidden="true"></td><th scope="row">A database server, and someone to run it</th><td>Tables, queries and relationships, designed on screen</td></tr>
@@ -470,7 +471,7 @@
     </div>
     <p class="hero-actions">
       <a class="btn btn-primary" href="https://demo.webaccessbuilder.com" data-demo-link data-hit="demo" target="_blank" rel="noopener">Try the demo, no sign-up</a>
-      <a class="btn btn-ghost" href="/pricing/#contact">Tell me when it's ready</a>
+      <a class="btn btn-ghost" href="/pricing/?notify=both#contact">Tell me when it's ready</a>
     </p>
   </div>
 </section>
@@ -479,13 +480,14 @@
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <p class="wordmark wordmark-small"><img src="/img/brand/logo-white.svg" alt="Web Access Builder" width="197" height="20"></p>
-    <p>© 2026 Simon Wilson. Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Web Access Builder is an independent product and isn't affiliated with or endorsed by Microsoft.</p>
-    <p class="footer-links"><a href="/features/">Features</a> <a href="/vba/">Visual Basic</a> <a href="/python/">Python</a> <a href="/excel/">From Excel</a> <a href="/access/">From Access</a> <a href="/pricing/">Pricing</a> <a href="/screenshots/">Screenshots</a> <a href="/guides/">Guides</a> <a href="/features/#suggest">Suggest a feature</a> <a href="/pricing/#contact">Contact</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></p>
+    <p class="wordmark wordmark-small"><img src="/img/brand/logo-white.svg" alt="Tabila" width="103" height="24"></p>
+    <p>© 2026 Simon Wilson. Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Tabila is an independent product and isn't affiliated with or endorsed by Microsoft.</p>
+    <p class="footer-links"><a href="/access/">From Access</a> <a href="/excel/">From Excel</a> <a href="/features/">Designer</a> <a href="/vba/">Visual Basic</a> <a href="/python/">Python and JavaScript</a> <a href="/compare/">Compare</a> <a href="/pricing/">Pricing</a> <a href="/screenshots/">Screenshots</a> <a href="/guides/">Guides</a> <a href="/features/#suggest">Suggest a feature</a> <a href="/pricing/#contact">Contact</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></p>
   </div>
 </footer>
 
 <script src="/js/site.js" defer></script>
+<script src="/js/menu.js" defer></script>
 <script src="/js/admin-link.js" defer></script>
 </body>
 </html>

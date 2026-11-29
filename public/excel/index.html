@@ -3,22 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>An Excel alternative for shared data: a spreadsheet with a database behind it | Web Access Builder</title>
-<meta name="description" content="Using an Excel workbook as a database? Keep your worksheets, formulas and VBA, on a real database that everyone shares, in a browser. What carries over from Excel, what is different, and how to start.">
-<meta property="og:title" content="An Excel alternative for shared data: a spreadsheet with a database behind it | Web Access Builder">
-<meta property="og:description" content="Using an Excel workbook as a database? Keep your worksheets, formulas and VBA, on a real database that everyone shares, in a browser. What carries over from Excel, what is different, and how to start.">
+<title>Turn a shared Excel workbook into a database app | Tabila</title>
+<meta name="description" content="Using an Excel workbook as a database? Keep familiar worksheets and supported formulas, connected to shared records with rules, forms and printed reports. What comes across from .xlsx, what needs recreating, and how to start.">
+<meta property="og:title" content="Turn a shared Excel workbook into a database app | Tabila">
+<meta property="og:description" content="Using an Excel workbook as a database? Keep familiar worksheets and supported formulas, connected to shared records with rules, forms and printed reports. What comes across from .xlsx, what needs recreating, and how to start.">
 <meta property="og:image" content="https://webaccessbuilder.com/img/og.png">
 <meta property="og:url" content="https://webaccessbuilder.com/excel/">
 <link rel="canonical" href="https://webaccessbuilder.com/excel/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1f4e3d">
+<meta name="theme-color" content="#0f172a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/brand/logo-mark-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/img/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
@@ -26,13 +25,15 @@
 
 <header class="titlebar">
   <div class="titlebar-inner">
-    <a class="wordmark" href="/"><img src="/img/brand/logo-white.svg" alt="Web Access Builder" width="256" height="26"></a>
-    <nav aria-label="Main">
+    <a class="wordmark" href="/"><img src="/img/brand/logo-white.svg" alt="Tabila" width="129" height="30"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
+    <nav id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="/features/">Features</a></li>
-        <li><a href="/vba/">Visual Basic</a></li>
-        <li><a href="/excel/" aria-current="page">From Excel</a></li>
         <li><a href="/access/">From Access</a></li>
+        <li><a href="/excel/" aria-current="page">From Excel</a></li>
+        <li><a href="/features/">Designer</a></li>
+        <li><a href="/vba/">Code</a></li>
+        <li><a href="/compare/">Compare</a></li>
         <li><a href="/pricing/">Pricing</a></li>
         <li><a href="/guides/">Guides</a></li>
       </ul>
@@ -45,11 +46,11 @@
 
 <section class="pagehead" aria-labelledby="page-title">
   <div class="wrap">
-    <h1 id="page-title">Coming from Excel</h1>
-    <p class="lede">If your team runs on a shared workbook, you already know where it hurts: copies, overwritten formulas, and macros that won't run online. Here you keep your worksheets, formulas and VBA, on a database that everyone shares.</p>
+    <h1 id="page-title">Turn a shared Excel workbook into a database app</h1>
+    <p class="lede">If your team runs on a shared workbook, you already know where it hurts: copies, overwritten formulas, and macros that won't run online. Keep familiar worksheets and supported formulas. Connect a sheet to shared records, then adapt any Excel VBA your workflow needs.</p>
     <p class="hero-actions">
       <a class="btn btn-primary" href="https://demo.webaccessbuilder.com" data-demo-link data-hit="demo" target="_blank" rel="noopener">Try the demo, no sign-up</a>
-      <a class="btn btn-ghost" href="/pricing/#contact">Tell me when it's ready</a>
+      <a class="btn btn-ghost" href="/pricing/?notify=both#contact">Tell me when it's ready</a>
     </p>
   </div>
 </section>
@@ -58,17 +59,17 @@
   <div class="wrap">
     <div class="section-head">
       <h2 id="why-not-title">When the spreadsheet has become the system</h2>
-      <p>Most shared workbooks start small and end up running something that matters. A workbook has nowhere to keep rules about what goes in a cell, and no single copy that's the real one. A 2024 review of the research found errors in 94% of the spreadsheets businesses use to make decisions (<a href="https://phys.org/news/2024-08-business-spreadsheets-critical-errors.html" rel="noopener" target="_blank">reported by Phys.org</a>).</p>
+      <p>Most shared workbooks start small and end up running something that matters: an order list, a stock count, a budget several people feed. Excel shares a file well. What it doesn't do is keep the rows as records, with rules checked wherever they're changed, and forms and printed reports on the same data.</p>
     </div>
-    <div class="datasheet-scroll" tabindex="0" role="region" aria-label="A shared workbook compared with Web Access Builder">
+    <div class="datasheet-scroll" tabindex="0" role="region" aria-label="A shared workbook compared with Tabila">
       <table class="datasheet datasheet-dark stack">
         <thead>
-          <tr><th class="sel" aria-hidden="true"></th><th scope="col">With a shared workbook</th><th scope="col">With Web Access Builder</th></tr>
+          <tr><th class="sel" aria-hidden="true"></th><th scope="col">With a shared workbook</th><th scope="col">With Tabila</th></tr>
         </thead>
         <tbody>
-          <tr><td class="sel" aria-hidden="true"></td><td>Copies emailed round, and nobody sure which is current</td><td>One database. Everyone opens the same records from a link</td></tr>
+          <tr><td class="sel" aria-hidden="true"></td><td>A list on a sheet, copied into the next sheet or file that needs it</td><td>One table. Every sheet, form and report shows the same records</td></tr>
           <tr><td class="sel" aria-hidden="true"></td><td>A file on a shared drive, locked by whoever opened it first</td><td>Many people at once. A changed cell saves its own record straight away</td></tr>
-          <tr><td class="sel" aria-hidden="true"></td><td>Anything can be typed into any cell</td><td>Field types, validation rules and relationships, kept by the database under the sheet</td></tr>
+          <tr><td class="sel" aria-hidden="true"></td><td>Validation on the cell, which a paste or another sheet can get round</td><td>Field types, rules and relationships kept by the database, whether a record is changed in a sheet or a form</td></tr>
           <tr><td class="sel" aria-hidden="true"></td><td>A formula or a column overwritten by accident</td><td>Lock the layout: Users change the records, not your formulas or formatting</td></tr>
           <tr><td class="sel" aria-hidden="true"></td><td>Everyone who can open the file can change everything in it</td><td>Admins design, Users work with the data, and Guests only read it</td></tr>
           <tr><td class="sel" aria-hidden="true"></td><td>VBA macros that don't run in Excel for the web</td><td>VBA that runs in the browser, with worksheet change events</td></tr>
@@ -120,10 +121,10 @@
       <h2 id="familiar-title">What carries over</h2>
       <p>You keep the worksheet, the formulas and the VBA. What changes is where the data lives: in a table, with rules, where everyone works on the same records.</p>
     </div>
-    <div class="datasheet-scroll" tabindex="0" role="region" aria-label="Excel compared with Web Access Builder">
+    <div class="datasheet-scroll" tabindex="0" role="region" aria-label="Excel compared with Tabila">
       <table class="datasheet stack">
         <thead>
-          <tr><th class="sel" aria-hidden="true"></th><th scope="col">In Excel</th><th scope="col">In Web Access Builder</th></tr>
+          <tr><th class="sel" aria-hidden="true"></th><th scope="col">In Excel</th><th scope="col">In Tabila</th></tr>
         </thead>
         <tbody>
           <tr><td class="sel" aria-hidden="true"></td><th scope="row">Worksheets, formulas and formatting</th><td>The Spreadsheet control: a workbook on a form, with several sheets, formulas, number formats, fonts, fills, borders and frozen panes</td></tr>
@@ -174,12 +175,13 @@
   <div class="wrap">
     <div class="section-head">
       <h2 id="migrate-title">Start from a workbook</h2>
-      <p>The usual route from a shared spreadsheet to something several people can rely on. Do it yourself, or tell <a href="/#assistant">the assistant</a> what you need and look over its plan.</p>
+      <p>The usual route from a shared spreadsheet to something several people can rely on, in four steps.</p>
     </div>
     <ol class="steps">
-      <li><h3>Put the data in a table</h3><p>Import the sheet that holds your rows. Each column becomes a field with a type, and you can add rules for what it will accept.</p></li>
-      <li><h3>Put a workbook on a form</h3><p>Add a Spreadsheet control, then import your workbook as its layout, or lay one out from new.</p></li>
-      <li><h3>Point it at the table</h3><p>Choose the table or query, and the row where its records go. Formulas beside the first record fill down, and totals stretch.</p></li>
+      <li><h3>Import the records</h3><p>Import the sheet that holds your rows into a table. Each column becomes a field with a type, and you can add rules for what it will accept.</p></li>
+      <li><h3>Import the workbook layout</h3><p>Add a Spreadsheet control to a form and import your .xlsx as its layout: values, supported formulas, formats and column widths. Charts, PivotTables, filters, validation and conditional formatting from the file are made again here.</p></li>
+      <li><h3>Bind the sheet to the table</h3><p>Choose the table or query, and the row where its records go. Formulas beside the first record fill down, and totals stretch.</p></li>
+<li><h3>Adapt the VBA</h3><p>Workbook VBA doesn't import. Copy what you need into the form's module and check it: <code>Worksheets</code>, <code>Range</code> and change events work against the sheet.</p></li>
       <li><h3>Share it</h3><p>Invite people by email, as a User or a Guest. They open it from the link, in the runtime, which is free however many people use it.</p></li>
     </ol>
   </div>
@@ -191,7 +193,7 @@
     <div class="faq-list">
       <details>
         <summary>Is it Excel?</summary>
-        <p>No. Web Access Builder is an independent product, and isn't made by or connected with Microsoft. Its Spreadsheet control is a workbook on a form, with several sheets, formulas and formatting, and it reads and writes Excel files. It doesn't do everything Excel does. <a href="/excel/">Coming from Excel</a> says what carries over and what doesn't.</p>
+        <p>No. Tabila is an independent product, and isn't made by or connected with Microsoft. Its Spreadsheet control is a workbook on a form, with several sheets, formulas and formatting, and it reads and writes Excel files. It doesn't do everything Excel does. <a href="/excel/">Coming from Excel</a> says what carries over and what doesn't.</p>
       </details>
       <details>
         <summary>Can I open my Excel workbook in it?</summary>
@@ -209,11 +211,11 @@
   <div class="wrap cta-inner">
     <div>
       <h2>Start from the workbook you already have</h2>
-      <p>In the demo, with no sign-up: import it, bind a sheet to a table, and see your formulas on live records.</p>
+      <p>In the demo, with no sign-up: open the stock workbook, change a quantity, and find the record it saved. Or import a workbook of your own, up to 10 MB.</p>
     </div>
     <p class="hero-actions">
       <a class="btn btn-primary" href="https://demo.webaccessbuilder.com" data-demo-link data-hit="demo" target="_blank" rel="noopener">Try the demo, no sign-up</a>
-      <a class="btn btn-ghost" href="/pricing/#contact">Tell me when it's ready</a>
+      <a class="btn btn-ghost" href="/pricing/?notify=both#contact">Tell me when it's ready</a>
     </p>
   </div>
 </section>
@@ -222,13 +224,14 @@
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <p class="wordmark wordmark-small"><img src="/img/brand/logo-white.svg" alt="Web Access Builder" width="197" height="20"></p>
-    <p>© 2026 Simon Wilson. Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Web Access Builder is an independent product and isn't affiliated with or endorsed by Microsoft.</p>
-    <p class="footer-links"><a href="/features/">Features</a> <a href="/vba/">Visual Basic</a> <a href="/python/">Python</a> <a href="/excel/">From Excel</a> <a href="/access/">From Access</a> <a href="/pricing/">Pricing</a> <a href="/screenshots/">Screenshots</a> <a href="/guides/">Guides</a> <a href="/features/#suggest">Suggest a feature</a> <a href="/pricing/#contact">Contact</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></p>
+    <p class="wordmark wordmark-small"><img src="/img/brand/logo-white.svg" alt="Tabila" width="103" height="24"></p>
+    <p>© 2026 Simon Wilson. Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Tabila is an independent product and isn't affiliated with or endorsed by Microsoft.</p>
+    <p class="footer-links"><a href="/access/">From Access</a> <a href="/excel/">From Excel</a> <a href="/features/">Designer</a> <a href="/vba/">Visual Basic</a> <a href="/python/">Python and JavaScript</a> <a href="/compare/">Compare</a> <a href="/pricing/">Pricing</a> <a href="/screenshots/">Screenshots</a> <a href="/guides/">Guides</a> <a href="/features/#suggest">Suggest a feature</a> <a href="/pricing/#contact">Contact</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></p>
   </div>
 </footer>
 
 <script src="/js/site.js" defer></script>
+<script src="/js/menu.js" defer></script>
 <script src="/js/admin-link.js" defer></script>
 </body>
 </html>
