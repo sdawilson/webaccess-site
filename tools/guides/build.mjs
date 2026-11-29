@@ -131,8 +131,8 @@ const head = (title, description, canonical) => `<!doctype html>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="https://webaccessbuilder.com${canonical}">
 <meta name="theme-color" content="#0f172a">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/img/brand/logo-mark-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/brand/favicon-tabila.svg" type="image/svg+xml">
+<link rel="icon" href="/img/brand/logo-mark-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/img/brand/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>

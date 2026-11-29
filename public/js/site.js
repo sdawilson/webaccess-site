@@ -4,7 +4,7 @@
 // ---------- settings ----------
 // The "Watch it in use" section shows when these are a Bunny Stream library ID and video ID.
 const STREAM_LIBRARY_ID = '803383';
-const STREAM_VIDEO_ID = 'b6b813e4-94dd-4beb-82b5-bb50348ba264'; // the narrated tour (v4, 16 Nov 2026: adds queries, reports and the assistant; ends with Start free; 2:31)
+const STREAM_VIDEO_ID = '07a50406-be12-4786-a327-8754f8934bdc'; // the narrated tour (Tabila, 29 Nov 2026: adds the assistant building a table, form and query; 2:26)
 // Where "Start free" goes: the app's sign-up page.
 // The demo: set this to the demo instance's address (e.g. 'https://demo.webaccessbuilder.com')
 // to show the "Open the demo" buttons; until then the page offers a test instance instead.
