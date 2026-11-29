@@ -1,7 +1,7 @@
 [
  {
   "scene": "title",
-  "text": "Web Access Builder: a spreadsheet and a database, together at last. Design it, then share it with your team, as your own app."
+  "text": "Tabila: build a shared app from Access or Excel. Design it, then share it with your team, as your own app."
  },
  {
   "scene": "sheet",
@@ -49,6 +49,6 @@
  },
  {
   "scene": "end",
-  "text": "Web Access Builder runs on your own desktop, or on a server of your own. Try the demo at webaccessbuilder.com."
+  "text": "Tabila runs on your own desktop, or on a server of your own. Try the demo at webaccessbuilder.com."
  }
 ]

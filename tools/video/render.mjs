@@ -13,12 +13,12 @@ const [, , dir = 'take', which = 'tour'] = process.argv;
 const here = import.meta.dirname;
 // Each video's narration, recordings, cards and file name.
 const VIDEOS = {
-  tour: { narration: 'narration.json', vo: 'vo', name: 'web-access-builder-demo',
-    title: ['Spreadsheet and database, together at last.', 'Design it, then share it with your team as your own app'],
-    end: ['Try the demo at <span style="color:#d9a514">webaccessbuilder.com</span>', 'On your desktop, or on a server of your own. Runtimes are free'] },
-  code: { narration: 'code/narration.json', vo: 'code/vo', name: 'web-access-builder-code',
+  tour: { narration: 'narration.json', vo: 'vo', name: 'tabila-tour',
+    title: ['Build a shared app from Access or Excel.', 'Design it, then share it with your team as your own app'],
+    end: ['Try the demo at <span style="color:#5eead4">webaccessbuilder.com</span>', 'On your desktop, or on a server of your own. Runtimes are free'] },
+  code: { narration: 'code/narration.json', vo: 'code/vo', name: 'tabila-code',
     title: ['VBA, Python and JavaScript: all here.', 'Code for your forms and reports, in a web browser'],
-    end: ['Try the demo at <span style="color:#d9a514">webaccessbuilder.com</span>', 'VBA, Python and JavaScript, with their libraries, in one place'] },
+    end: ['Try the demo at <span style="color:#5eead4">webaccessbuilder.com</span>', 'VBA, Python and JavaScript, with their libraries, in one place'] },
 };
 const V = VIDEOS[which];
 if (!V) throw new Error(`no video called ${which}: ${Object.keys(VIDEOS).join(', ')}`);
@@ -26,7 +26,7 @@ const plan = JSON.parse(fs.readFileSync(path.join(dir, 'plan.json'), 'utf8'));
 const narration = JSON.parse(fs.readFileSync(path.join(here, V.narration), 'utf8'));
 const FPS = 30, W = 1920, H = 1080, SH = 1016, BAND = H - SH;
 const LEAD = 0.35, TAIL = 0.7;               // the voice starts this long after a cut and ends this long before the next
-const GREEN = '#1f4e3d', GOLD = '#d9a514';
+const GREEN = '#0f172a', GOLD = '#14b8a6'; // Tabila: slate, teal
 const out = path.join(dir, 'out'); fs.mkdirSync(out, { recursive: true });
 const APP = path.resolve(process.env.WEBACCESS_DIR || path.join(here, '../../../webaccess'));
 const font = (w) => `data:font/woff2;base64,${fs.readFileSync(path.join(APP, `public/fonts/atkinson-hyperlegible-next-latin-${w}-normal.woff2`)).toString('base64')}`;
@@ -53,9 +53,9 @@ async function shoot(html, file, height) {
   await page.screenshot({ path: file, clip: { x: 0, y: 0, width: W, height } });
 }
 const card = (big, small) => `<div style="height:${H}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:54px;text-align:center">
-  <div style="width:880px">${logo.replace('<svg ', '<svg style="width:100%;height:auto" ')}</div>
+  <div style="width:560px">${logo.replace('<svg ', '<svg style="width:100%;height:auto" ')}</div>
   <div style="font-size:60px;font-weight:700;line-height:1.2">${big}</div>
-  <div style="font-size:36px;color:#cfe0d8;line-height:1.4">${small}</div></div>`;
+  <div style="font-size:36px;color:#cbd5e1;line-height:1.4">${small}</div></div>`;
 await shoot(card(...V.title), path.join(out, 'card-title.png'), H);
 await shoot(card(...V.end), path.join(out, 'card-end.png'), H);
 for (const s of plan.scenes) {

@@ -4,16 +4,32 @@ import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
 import { spawn } from 'node:child_process';
+import http from 'node:http';
 import { Camera, signIn, BASE, ADMIN } from './filmlib.mjs';
 
 const [, , dir = 'take', only] = process.argv;
 const USER = { user: 'mreid', name: 'Maya Reid', password: 'Viewer-Pass-2026!' };
 
+// The assistant scene's AI service: a stand-in that answers from a script (as the screenshot tool's
+// does), so the scene is filmed here with the rest instead of by hand.
+const script = [];
+const use = (name, input) => ({ type: 'tool_use', id: `tu_${Math.random().toString(36).slice(2, 10)}`, name, input });
+const AI_PORT = Number(process.env.AI_MOCK_PORT || 3221);
+const mock = http.createServer((req, res) => { let body = ''; req.on('data', (c) => { body += c; }); req.on('end', () => {
+  const content = script.shift() || [{ type: 'text', text: 'Nothing more to do.' }];
+  setTimeout(() => {
+    res.writeHead(200, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ content, stop_reason: content.some((b) => b.type === 'tool_use') ? 'tool_use' : 'end_turn', usage: { input_tokens: 200, output_tokens: 100 } }));
+  }, 700);
+}); });
+await new Promise((r) => mock.listen(AI_PORT, r));
+process.on('exit', () => mock.close());
+
 // A fresh demo-mode copy of the app for every take, so nothing is left over from the last one.
 const APP = path.resolve(process.env.WEBACCESS_DIR || '../../../webaccess');
 const data = fs.mkdtempSync(path.join(os.tmpdir(), 'wa-film-'));
 const server = spawn('node', ['server/index.js'], { cwd: APP, stdio: 'ignore',
-  env: { ...process.env, DATA_DIR: data, PORT: new URL(BASE).port, DEMO_MODE: 'true', PUBLIC_URL: 'https://app.webaccessbuilder.com', ADMIN_USER: ADMIN.user, ADMIN_PASSWORD: ADMIN.password, TZ: 'Europe/London' } });
+  env: { ...process.env, DATA_DIR: data, PORT: new URL(BASE).port, DEMO_MODE: 'true', PUBLIC_URL: 'https://app.webaccessbuilder.com', ANTHROPIC_API_KEY: 'film-key', AI_API_URL: `http://localhost:${AI_PORT}/v1/messages`, ADMIN_USER: ADMIN.user, ADMIN_PASSWORD: ADMIN.password, TZ: 'Europe/London' } });
 process.on('exit', () => { server.kill(); fs.rmSync(data, { recursive: true, force: true }); });
 for (let i = 0; i < 40; i++) { try { if ((await fetch(BASE + '/')).ok) break; } catch { /* not up yet */ } await new Promise((r) => setTimeout(r, 500)); }
 
@@ -170,6 +186,44 @@ if (want('vba')) {
   // leave no breakpoint behind
   await p.locator('.doc-tab', { hasText: 'Visual Basic' }).first().click(); await p.waitForTimeout(500);
   await p.mouse.click(gutter.x, gutter.y); await p.waitForTimeout(300);
+  await closeOthers();
+}
+
+if (want('assistant')) {
+  cam.scene('assistant', 'The assistant: ask, check its plan, and it builds it');
+  await menu(); await cam.hold(0.4);
+  await cam.click('.rail-btn[data-rail="assistant"]', { settle: 1200, after: 0.6 });
+  const box = p.locator(`${PANE} .as-box`);
+  script.push([{ type: 'text', text: 'Let me look at what is in the database first.' }, use('list_objects', {})],
+    [{ type: 'text', text: 'You already have Suppliers, so deliveries can point at them. Here is what I would make.' },
+      use('propose_plan', { summary: 'A log of deliveries from your suppliers, a form to enter them, and a query of the late ones.',
+        steps: ['A table, Deliveries: supplier, product, date due, date received and quantity', 'A form, Deliveries: one delivery at a time', 'A query, Late Deliveries: received after the date due, with the days late'] })]);
+  await cam.click(box, { after: 0.1 });
+  await cam.type('Keep a log of deliveries from suppliers, and show me the late ones.', 0.03);
+  await cam.press('Enter', { after: 0.2 });
+  const plan = p.locator(`${PANE} .as-plan`);
+  await plan.waitFor({ timeout: 20000 }); await p.waitForTimeout(400); await cam.hold(3.2);
+  const table = { name: 'Deliveries', fields: [
+    { name: 'Delivery ID', type: 'AutoNumber', primaryKey: true }, { name: 'Supplier', type: 'Short Text', size: 60 }, { name: 'Product', type: 'Short Text', size: 60 },
+    { name: 'Date Due', type: 'Date/Time' }, { name: 'Date Received', type: 'Date/Time' }, { name: 'Quantity', type: 'Number' }] };
+  const label = (name, caption, y) => ({ type: 'label', name, caption, section: 'detail', x: 24, y, width: 120, height: 24 });
+  const box_ = (name, src, y, w = 260) => ({ type: 'textbox', name, controlSource: src, section: 'detail', x: 150, y, width: w, height: 26 });
+  const form = { name: 'Deliveries', recordSource: 'Deliveries', defaultView: 'single', width: 520, caption: 'Deliveries',
+    sections: { header: { height: 0 }, detail: { height: 220 }, footer: { height: 0 } },
+    controls: [label('lblSupplier', 'Supplier', 20), box_('txtSupplier', 'Supplier', 18), label('lblProduct', 'Product', 56), box_('txtProduct', 'Product', 54),
+      label('lblDue', 'Date due', 92), box_('txtDue', 'Date Due', 90, 140), label('lblReceived', 'Date received', 128), box_('txtReceived', 'Date Received', 126, 140),
+      label('lblQuantity', 'Quantity', 164), box_('txtQuantity', 'Quantity', 162, 100)] };
+  script.push([use('save_table', { table }),
+    use('add_records', { table: 'Deliveries', records: [
+      { Supplier: 'Abbey Mill Delicatessen', Product: 'Oat Biscuits', 'Date Due': '2026-11-16', 'Date Received': '2026-11-18', Quantity: 48 },
+      { Supplier: 'Harbour Tea Company', Product: 'Earl Grey Loose Leaf', 'Date Due': '2026-11-19', 'Date Received': '2026-11-19', Quantity: 24 }] }),
+    use('save_form', { form }),
+    use('save_query', { name: 'Late Deliveries', sql: 'SELECT Supplier, Product, [Date Due], [Date Received], DateDiff("d", [Date Due], [Date Received]) AS [Days Late] FROM Deliveries WHERE [Date Received] > [Date Due];' })],
+    [{ type: 'text', text: 'Done. Open the **Deliveries** form to enter a delivery, or **Late Deliveries** to see which arrived late.' }]);
+  await cam.click(plan.locator('button', { hasText: 'Go ahead' }), { after: 0.2 });
+  const built = p.locator(`${PANE} .as-built`);
+  await built.waitFor({ timeout: 30000 }); await p.waitForTimeout(500); await cam.hold(2.4);
+  await cam.click(built.locator('li', { hasText: 'form' }).locator('button'), { settle: 2500, after: 2.4 });
   await closeOthers();
 }
 
