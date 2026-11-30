@@ -57,7 +57,7 @@ const SECURITY_HEADERS: Record<string, string> = {
     "default-src 'self'",
     "img-src 'self' data:",
     "style-src 'self' https://fonts.googleapis.com",
-    "font-src https://fonts.gstatic.com",
+    "font-src 'self' https://fonts.gstatic.com",
     "script-src 'self'",
     "connect-src 'self'",
     "frame-src https://iframe.mediadelivery.net https://player.mediadelivery.net",

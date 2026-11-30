@@ -59,7 +59,7 @@ def header(current=''):
     return f'''
 <header class="titlebar">
   <div class="titlebar-inner">
-    <a class="wordmark" href="/"><img src="/img/brand/logo-white.svg" alt="Web Access Builder" width="256" height="26"></a>
+    <a class="wordmark" href="/"><img src="/img/brand/tabila-white-f8a7daec.svg" alt="Tabila" width="129" height="30"></a>
     <nav aria-label="Main">
       <ul>
 {items}
@@ -77,7 +77,7 @@ FOOTER = '''
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <p class="wordmark wordmark-small"><img src="/img/brand/logo-white.svg" alt="Web Access Builder" width="197" height="20"></p>
+    <p class="wordmark wordmark-small"><img src="/img/brand/tabila-white-f8a7daec.svg" alt="Tabila" width="103" height="24"></p>
     <p>© 2026 Simon Wilson. Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Web Access Builder is an independent product and isn't affiliated with or endorsed by Microsoft.</p>
     <p class="footer-links"><a href="/features/">Features</a> <a href="/vba/">Visual Basic</a> <a href="/python/">Python</a> <a href="/excel/">From Excel</a> <a href="/access/">From Access</a> <a href="/pricing/">Pricing</a> <a href="/screenshots/">Screenshots</a> <a href="/guides/">Guides</a> <a href="/features/#suggest">Suggest a feature</a> <a href="/pricing/#contact">Contact</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></p>
   </div>

@@ -19,7 +19,8 @@
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
-<link rel="preload" as="image" href="/img/spreadsheet.webp" imagesrcset="/img/spreadsheet.webp 1136w, /img/spreadsheet@2x.webp 2272w" imagesizes="(min-width: 1000px) 620px, 94vw">
+<link rel="stylesheet" href="/css/home.css">
+<script defer src="/js/home-sample.js"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -61,12 +62,12 @@
 }
 </script>
 </head>
-<body>
+<body class="homepage">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="titlebar">
   <div class="titlebar-inner">
-    <a class="wordmark" href="/"><img src="/img/brand/logo-white.svg" alt="Tabila" width="129" height="30"></a>
+    <a class="wordmark" href="/"><img src="/img/brand/tabila-white-f8a7daec.svg" alt="Tabila" width="129" height="30"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
     <nav id="site-nav" aria-label="Main">
       <ul>
@@ -85,58 +86,106 @@
 
 <main id="main">
 
-<!-- ============ Hero ============ -->
-<section class="hero hero-split" aria-labelledby="hero-title">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <p class="eyebrow"><span class="pill">Early access</span> <span class="eyebrow-text">For Access and Excel users</span></p>
-      <h1 id="hero-title">Build a shared app from Access or Excel</h1>
-      <p class="lede">Bring across an Access database, or connect an Excel-style workbook to shared records. Design the forms your team uses, print the reports it needs, and open the code behind each button.</p>
-      <p class="hero-actions">
-        <a class="btn btn-primary" href="https://demo.webaccessbuilder.com" data-demo-link data-hit="demo" target="_blank" rel="noopener">Try the sample app</a>
-        <a class="btn btn-ghost" href="#tour">Watch the product tour</a>
-      </p>
-      <p class="hero-note">Free browser demo. No sign-up. Your demo copy is temporary.</p>
+<div class="home-lead">
+  <section class="home-hero wrap" aria-labelledby="headline">
+    <div class="intro">
+      <h1 id="headline">Build a shared app from <em>Access</em> or <em>Excel.</em></h1>
+      <p class="lede">Keep the forms your team knows and the worksheets they use. Give everyone the same records to work on.</p>
+      <div class="main-action"><a class="primary" href="https://demo.webaccessbuilder.com" data-demo-link data-hit="demo" target="_blank" rel="noopener">Try the sample app</a><span>Free in your browser<br>No sign-up</span></div>
+      <p class="availability">Desktop and Server are coming soon.</p>
     </div>
-    <figure class="hero-shot">
-      <div class="window">
-        <div class="window-bar" aria-hidden="true">
-          <span class="dots"><i></i><i></i><i></i></span>
-          <span class="address">stock.yourcompany.com</span>
-        </div>
-        <a href="/img/spreadsheet-full@2x.webp" target="_blank" rel="noopener">
-          <img src="/img/spreadsheet.webp" srcset="/img/spreadsheet.webp 1136w, /img/spreadsheet@2x.webp 2272w" sizes="(min-width: 1000px) 620px, 94vw" width="1136" height="682" fetchpriority="high"
-               alt="A workbook on a form: a stock list whose rows are the records of a database, with low stock shaded and a Stock value column worked out by a formula">
-        </a>
+    <div class="experience" id="sample">
+      <div class="choices" role="group" aria-label="Choose a one-minute task" hidden>
+        <button type="button" data-route="access" aria-pressed="true" aria-controls="stage"><span class="glyph form-glyph" aria-hidden="true"></span>Access application</button>
+        <button type="button" data-route="excel" aria-pressed="false" aria-controls="stage"><span class="glyph grid-glyph" aria-hidden="true"></span>Excel workbook</button>
       </div>
-      <figcaption>A workbook on a form. Its rows are records: change a cell and that record is saved, for everyone.</figcaption>
-    </figure>
-  </div>
-</section>
+      <div class="mat" id="stage">
+        <div class="window">
+          <div class="windowbar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Fieldfare Traders</span><span class="spacer"></span></div>
+          <div class="app" data-panel="order">
+            <div class="apphead"><h3 tabindex="-1">Orders</h3><button class="mini" type="button" data-view="design" hidden>Design View</button></div>
+            <div class="fields">
+              <div><span class="label">Customer</span><b>Abbey Mill Delicatessen</b></div>
+              <div><span class="label">Order ID</span><b>1042</b></div>
+            </div>
+            <table aria-label="Order lines">
+              <thead><tr><th>Order line</th><th class="num">Qty</th><th class="num">Amount</th></tr></thead>
+              <tbody>
+                <tr><td>Highland Breakfast Tea</td><td class="num">2</td><td class="num">£36.00</td></tr>
+                <tr><td>Earl Grey Loose Leaf</td><td class="num">1</td><td class="num">£24.50</td></tr>
+              </tbody>
+            </table>
+            <div class="formfoot"><button class="action" type="button" data-view="invoice" hidden>Print Invoice</button><strong>Total &nbsp; £60.50</strong></div>
+          </div>
+          <div class="app" data-panel="design" hidden>
+            <div class="apphead"><h3 tabindex="-1">Orders · Design View</h3><button class="mini" type="button" data-view="order">Form View</button></div>
+            <div class="designarea"><p class="sub">Form header</p><button class="action" type="button" data-view="code">Print Invoice</button></div>
+            <div class="event"><span>On Click</span><button class="mini" type="button" data-view="code">View event procedure</button></div>
+          </div>
+          <div class="app" data-panel="code" hidden>
+            <div class="apphead"><h3 tabindex="-1">Form_Orders</h3><button class="mini" type="button" data-view="design">Back to design</button></div>
+            <p class="sub">cmdInvoice &nbsp; / &nbsp; Click</p>
+            <pre class="editor"><span class="kw">Private Sub</span> cmdInvoice_Click()
+    DoCmd.OpenReport <span class="str">"Invoice"</span>, acViewPreview, , <span class="str">"[Order ID] = "</span> &amp; Me.[Order ID]
+<span class="kw">End Sub</span></pre>
+          </div>
+          <div class="app" data-panel="stock" hidden>
+            <div class="apphead"><h3 tabindex="-1">Stock Workbook</h3><span class="sub">Worksheet</span></div>
+            <form id="stock-form">
+              <table class="sheet" aria-label="Stock on hand">
+                <thead><tr><th>Product</th><th class="num">In stock</th><th class="num">Unit price</th><th class="num">Stock value</th></tr></thead>
+                <tbody>
+                  <tr class="record"><td>Highland Breakfast Tea</td><td class="num"><input class="quantity" name="quantity" aria-label="Highland Breakfast Tea units in stock" type="number" min="0" max="99999" step="1" value="24" required></td><td class="num">£18.00</td><td class="num" id="stock-value">£432.00</td></tr>
+                  <tr><td>Earl Grey Loose Leaf</td><td class="num">16</td><td class="num">£24.50</td><td class="num">£392.00</td></tr>
+                </tbody>
+              </table>
+              <div class="formfoot"><span class="sub">Sheet · Stock</span><button type="submit" class="action">Open Stock List</button></div>
+            </form>
+          </div>
+          <div class="app" data-panel="list" hidden>
+            <div class="apphead"><h3 tabindex="-1">Stock List</h3><button class="mini" type="button" data-view="stock">Back to workbook</button></div>
+            <p class="sub">Query results · Products</p>
+            <table class="sheet" aria-label="Stock List query">
+              <thead><tr><th>Product</th><th class="num">In stock</th><th class="num">Unit price</th></tr></thead>
+              <tbody>
+                <tr class="record"><td>Highland Breakfast Tea</td><td class="num"><b id="stock-record">24</b></td><td class="num">£18.00</td></tr>
+                <tr><td>Earl Grey Loose Leaf</td><td class="num">16</td><td class="num">£24.50</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="task" hidden><span class="time">1 MIN TASK</span><p id="instruction" aria-live="polite"></p></div>
+      </div>
+      <p class="caption">Fieldfare Traders sample preview <span data-tour-link hidden>· <a href="#tour">Watch the product tour</a></span></p>
+    </div>
+  </section>
+  <section class="routes" id="start" aria-labelledby="routes-title"><div class="wrap">
+    <h2 id="routes-title">Where are you starting from?</h2>
+    <div class="route-grid">
+      <article><span class="route-icon burgundy" aria-hidden="true"><span class="glyph form-glyph"></span></span>
+        <h3>An Access application</h3><p>Bring across supported Access VBA, then open, edit and debug it in the browser.</p><details><summary>What will I need to change?</summary>
+        <p>Import tables and queries from the database file. Run the export module in Access to bring over forms, reports, macros and code. Check Windows DLL calls, Office automation and local file access in the code window.</p>
+        <a href="/access/#migrate">Read the Access import steps</a></details></article>
+      <article><span class="route-icon green" aria-hidden="true"><span class="glyph grid-glyph"></span></span>
+        <h3>An Excel workbook</h3><p>Bring your layout and supported formulas. Connect the rows to shared records and adapt your Excel VBA.</p><a href="/excel/#migrate">See what carries across</a></article>
+      <article><span class="route-icon blue" aria-hidden="true">＋</span>
+        <h3>A new application</h3><p>Start with a table. Build the form your colleagues will use to enter records, then design a report from the same data.</p><a href="/features/">Explore the designer</a></article>
+    </div>
+  </div></section>
+</div>
 
-<!-- ============ Where are you starting from? ============ -->
-<section class="paths" id="start" aria-labelledby="start-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="start-title">Where are you starting from?</h2>
+<!-- ============ Price ============ -->
+<section class="priceline" id="plans" aria-labelledby="plans-title">
+  <div class="wrap priceline-inner">
+    <div>
+      <h2 id="plans-title">Two designers. 25 colleagues.</h2>
+      <p>Desktop £99 or Server £495, once per designer. Free for the people who use your apps. Both editions are coming soon. Server hosting is billed separately.</p>
+      <p class="priceline-example">That team pays £198 for Desktop or £990 for Server. The 25 colleagues use the app free.</p>
     </div>
-    <div class="path-grid path-grid-3">
-      <a class="path" href="/access/#migrate">
-        <h3>I have an Access database</h3>
-        <p>See how tables, queries, forms, reports and supported VBA move across, and where to check compatibility.</p>
-        <span class="path-go">Bring it across</span>
-      </a>
-      <a class="path" href="/excel/#migrate">
-        <h3>I work in Excel</h3>
-        <p>Keep a familiar worksheet while your team edits the same records. See what comes across from .xlsx.</p>
-        <span class="path-go">Start from a workbook</span>
-      </a>
-      <a class="path" href="/features/">
-        <h3>I want to build a new app</h3>
-        <p>Draw an order form, add a query and print a report. Open the code when you need it.</p>
-        <span class="path-go">See the designer</span>
-      </a>
-    </div>
+    <p class="hero-actions">
+      <a class="btn btn-primary" href="/pricing/">Compare the editions</a>
+      <a class="btn btn-ghost" href="/pricing/?notify=both#contact">Tell me when it's ready</a>
+    </p>
   </div>
 </section>
 
@@ -161,7 +210,7 @@
       <article class="level">
         <p class="level-tag">Full code</p>
         <h3>VBA, Python and JavaScript</h3>
-        <p>The VBA you have runs as it is, with a debugger. Write any event in Python or JavaScript instead, with their libraries. <a href="/vba/">The code environment</a></p>
+        <p>Open, edit and debug supported Access VBA in the browser. Write events in Python or JavaScript too. <a href="/vba/">Explore the code environment</a> or <a href="/access/#migrate">check what needs adapting</a>.</p>
       </article>
     </div>
     <p class="level-preview"><span class="pill">Preview</span> The assistant: describe a change, review its plan, then open the form or code it made and change it by hand. For Admins who have it switched on; not in the public demo.</p>
@@ -175,21 +224,6 @@
       <p>Two and a half minutes, with narration and captions: a cell changed in a workbook and its record saved, a form running its VBA, a query and a report, a PivotTable and a PivotChart, the debugger stopping at a breakpoint, the assistant building a form, then a database shared and opened by a User.</p>
     </div>
     <div class="tour-frame"></div>
-  </div>
-</section>
-
-<!-- ============ Price ============ -->
-<section class="priceline" id="plans" aria-labelledby="plans-title">
-  <div class="wrap priceline-inner">
-    <div>
-      <h2 id="plans-title">Pay once. The people who use it never pay.</h2>
-      <p>Desktop £99 or Server £495, once per designer. Free for the people who use your apps. Both editions are coming soon. Server hosting is billed separately.</p>
-      <p class="priceline-example">Two designers and 25 colleagues: £198 with Desktop, or £990 with Server. The 25 colleagues add nothing.</p>
-    </div>
-    <p class="hero-actions">
-      <a class="btn btn-primary" href="/pricing/">Compare the editions</a>
-      <a class="btn btn-ghost" href="/pricing/?notify=both#contact">Tell me when it's ready</a>
-    </p>
   </div>
 </section>
 
@@ -272,7 +306,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <p class="wordmark wordmark-small"><img src="/img/brand/logo-white.svg" alt="Tabila" width="103" height="24"></p>
+    <p class="wordmark wordmark-small"><img src="/img/brand/tabila-white-f8a7daec.svg" alt="Tabila" width="103" height="24"></p>
     <p>© 2026 Simon Wilson. Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Tabila is an independent product and isn't affiliated with or endorsed by Microsoft.</p>
     <p class="footer-links"><a href="/access/">From Access</a> <a href="/excel/">From Excel</a> <a href="/features/">Designer</a> <a href="/vba/">Visual Basic</a> <a href="/python/">Python and JavaScript</a> <a href="/compare/">Compare</a> <a href="/pricing/">Pricing</a> <a href="/screenshots/">Screenshots</a> <a href="/guides/">Guides</a> <a href="/features/#suggest">Suggest a feature</a> <a href="/pricing/#contact">Contact</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></p>
   </div>

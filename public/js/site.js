@@ -226,7 +226,10 @@ const embedVideo = (section, id, title) => {
 };
 if (STREAM_LIBRARY_ID) {
   const tour = document.getElementById('tour');
-  if (tour && STREAM_VIDEO_ID && !tour.dataset.streamId) embedVideo(tour, STREAM_VIDEO_ID, 'Tabila in use');
+  if (tour && STREAM_VIDEO_ID && !tour.dataset.streamId) {
+    embedVideo(tour, STREAM_VIDEO_ID, 'Tabila in use');
+    for (const link of document.querySelectorAll('[data-tour-link]')) link.hidden = false;
+  }
   for (const section of document.querySelectorAll('section[data-stream-id]')) {
     if (section.dataset.streamId) embedVideo(section, section.dataset.streamId, section.dataset.streamTitle || 'Tabila');
   }
