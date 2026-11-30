@@ -224,3 +224,13 @@ Approved by Simon on 12 Nov: the founder's note, the "Early access" label and na
 - App (staging `49da04b`, `70c2afe`): name, logos and guides changed to Tabila; protocol names, the export manifest, the desktop data folder and the `.wab` extension kept so existing files and installs still work.
 - **For Simon:** change the display name in Bunny's `MAIL_FROM` setting; upload the two new videos (IDs then go in the pages). When the no-code branch merges, its new "Web Access Builder" strings need renaming.
 - **Publish the site and the app together**, when Simon says.
+
+## No-code features and vibe coding (Simon, 30 Nov; on branch `no-code-features`)
+
+- Simon, 30 Nov: add the no-code features to the site, and "make more about vibe coding… but without the 'day 2' nightmare of unknowable and unmanageable code. Here it's built around forms, reports, events, in any language you like."
+- Home: the three levels rewritten (wizards and rules under No code; Convert to VBA under Low code; email, web calls and PDF under Full code). A new section, **Vibe coding, without the day-two problem** (`#vibe`), with the assistant's diff picture, replaces the one-line assistant preview note. The assistant FAQ now says Apply, and an API key of your own.
+- Features: Forms gains the control wizards and rules (new tabs Wizard and Rules); Reports gains the Report Wizard and PDF files (new tabs Report Wizard and Wizard's report); Code gains SendObject email, XMLHTTP/WinHttp web calls, PDF from OutputTo and Convert to VBA; the assistant section rewritten for the drawer, diff preview, checks, What does this do? and conversion. "Reports as PDF files" taken off Still to come.
+- VBA, Access and Compare pages: the same facts where they belong (Control Wizards, Report Wizard, Email and web calls rows; rules and languages rows in "What Access lost"; PDF from the command bar or `DoCmd.OutputTo`).
+- New pictures from `tools/screenshots/nocode-shots.mjs`: `report-wizard`, `report-wizard-result`, `button-wizard`, `rule-picker`, and `assistant` retaken as the drawer with a proposed change (scripted stand-in for the AI; the app's pre-apply checks ran on it).
+- App fixes found while taking them, on the app's staging: the wizards printed "null" under their first step (`ec8e71b`); the condition picker's value box was pushed out of the dialog (`72d136f`).
+- **Not merged with** the `codex/tabila-interactive-homepage` branch, which rewrites the home page; whichever goes second needs the other's home-page changes carried across.

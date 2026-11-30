@@ -4,11 +4,11 @@
 //   node shoot.mjs forms code only those groups
 // One browser, one screen at a time, each waited for: nothing is photographed before it has drawn.
 import { chromium } from 'playwright';
-import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { setupCode } from '../video/code-setup.mjs';
 import { setupFeatures, setupEvents } from './features-setup.mjs';
+import { reportWizard, buttonWizard, rulePicker, assistantDiff } from './nocode-shots.mjs';
 
 const BASE = process.env.APP_URL || 'http://localhost:3200';
 const ADMIN = { user: process.env.WA_USER || 'admin', password: process.env.WA_PW || 'Shot-Capture-2026!' };
@@ -221,32 +221,18 @@ await group('sheet', async () => {
   await shot('spreadsheet-code');
 });
 
+// the Assistant drawer with a proposed change as a diff, from a scripted stand-in for the AI (see nocode-shots.mjs)
 await group('assistant', async () => {
-  // a stand-in for the AI service that follows a script (the app is started with AI_API_URL pointing at it)
-  const script = [];
-  const use = (name, input) => ({ type: 'tool_use', id: `tu_${Math.random().toString(36).slice(2, 10)}`, name, input });
-  const mock = http.createServer((req, res) => { let body = ''; req.on('data', (c) => { body += c; }); req.on('end', () => {
-    const content = script.shift() || [{ type: 'text', text: 'Nothing more to do.' }];
-    res.writeHead(200, { 'content-type': 'application/json' });
-    res.end(JSON.stringify({ content, stop_reason: content.some((b) => b.type === 'tool_use') ? 'tool_use' : 'end_turn', usage: { input_tokens: 200, output_tokens: 100 } }));
-  }); });
-  await new Promise((r) => mock.listen(Number(process.env.AI_MOCK_PORT || 3220), r));
-  try {
-    await p.locator('.rail-btn[data-rail="assistant"]').click();
-    const box = p.locator(`${PANE} .as-box`); await box.waitFor(); await pause(800);
-    await shot('assistant-start');
-    script.push([{ type: 'text', text: 'Let me look at what is in the database first.' }, use('list_objects', {})],
-      [{ type: 'text', text: 'You already have Suppliers and Products, so I would add to those rather than start again. Here is what I would make.' },
-        use('propose_plan', { summary: 'A log of supplier deliveries, a form to enter them from the Suppliers you already have, and a report of what arrived late.',
-          steps: ['A table, Deliveries: supplier, product, date due, date received, quantity and a note', 'A relationship from Deliveries to Suppliers and to Products',
-            'A query, Late Deliveries: received after the date due, with the days late', 'A form, Deliveries: one delivery at a time, with combo boxes for the supplier and product',
-            'A report, Late Deliveries by Supplier: grouped by supplier, with a count and the average days late', 'A button on the Main Menu to open the form'] })]);
-    await box.fill('We need to keep track of deliveries from suppliers, and see which ones turn up late.');
-    await box.press('Enter');
-    await p.locator(`${PANE} .as-plan`).waitFor({ timeout: 20000 }); await pause(800);
-    await shot('assistant');
-    await p.locator(`${PANE} button`, { hasText: /^New conversation/ }).first().click().catch(() => {});
-  } finally { mock.close(); }
+  await assistantDiff(p, shot);
+});
+
+// the Report Wizard, the Command Button Wizard and a rule in the condition picker (see nocode-shots.mjs)
+await group('nocode', async () => {
+  await reportWizard(p, shot);
+  await closeAll();
+  await buttonWizard(p, shot);
+  await closeAll(); await fresh();
+  await rulePicker(p, shot);
 });
 
 await group('runtime', async () => {

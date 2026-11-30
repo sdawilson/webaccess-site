@@ -75,6 +75,8 @@
           <tr><td class="sel" aria-hidden="true"></td><td>A front end to hand out again after every change</td><td>Save a change and everyone has it the next time they open the form</td></tr>
           <tr><td class="sel" aria-hidden="true"></td><td>A back end on a shared drive</td><td>One database, on your own computer or your own server, with sign-in and roles</td></tr>
           <tr><td class="sel" aria-hidden="true"></td><td>Charts in a handful of types</td><td>Column, bar, line, area, combo, pie, doughnut, scatter and bubble, in 27 palettes, formatted from code</td></tr>
+          <tr><td class="sel" aria-hidden="true"></td><td>Hiding, locking or requiring a field takes event code</td><td>Rules on the property sheet: Visible When, Enabled When, Locked When and Required When, and Allow Edits When for the form, built with a condition picker</td></tr>
+          <tr><td class="sel" aria-hidden="true"></td><td>Code in VBA only</td><td>Each event in VBA, Python or JavaScript, and an assistant that writes it with you, shown as a diff before anything changes</td></tr>
         </tbody>
       </table>
     </div>
@@ -102,15 +104,18 @@
           <tr><td class="sel" aria-hidden="true"></td><th scope="row">Action queries</th><td>Make Table, Append, Update and Delete, with the same “You are about to update 3 row(s)” warnings</td></tr>
           <tr><td class="sel" aria-hidden="true"></td><th scope="row">Crosstab and union queries</th><td>Row Heading, Column Heading and Value in the grid, with fixed column headings; <code>TRANSFORM … PIVOT</code> and <code>UNION</code> in SQL view</td></tr>
           <tr><td class="sel" aria-hidden="true"></td><th scope="row">Forms</th><td>Single, Continuous and Datasheet views; subforms, tab controls, combo boxes, option groups, the modern Chart control, built-in TreeView, ListView, ProgressBar, Slider and UpDown controls, and a Web Browser Control; the properties and events Access has</td></tr>
+          <tr><td class="sel" aria-hidden="true"></td><th scope="row">Control Wizards</th><td>On by default, as in Access: the Command Button, Combo Box, List Box and Subform wizards, and one for the TreeView. Where a wizard needs code it writes a short VBA event procedure you can read, rather than an embedded macro</td></tr>
           <tr><td class="sel" aria-hidden="true"></td><th scope="row">Find, Replace and Filter by Form</th><td>Ctrl+F and Ctrl+H on datasheets and forms, with Look In, Match and Search; Filter by Form with a box for each field and Or tabs</td></tr>
           <tr><td class="sel" aria-hidden="true"></td><th scope="row">Regional settings</th><td>Dates, numbers and money as each database chooses, from 13 regions, as Windows' Region settings do for Access</td></tr>
           <tr><td class="sel" aria-hidden="true"></td><th scope="row">Conditional formatting</th><td>A Rules Manager like Access 2010's, data bars included</td></tr>
-          <tr><td class="sel" aria-hidden="true"></td><th scope="row">Reports</th><td>Report and Page Headers, group headers and footers, the Group, Sort, and Total pane, subreports, Can Grow and Can Shrink, a module behind each report, and Print Preview</td></tr>
+          <tr><td class="sel" aria-hidden="true"></td><th scope="row">Reports</th><td>Report and Page Headers, group headers and footers, the Group, Sort, and Total pane, subreports, Can Grow and Can Shrink, a module behind each report, Print Preview, and PDF files</td></tr>
+          <tr><td class="sel" aria-hidden="true"></td><th scope="row">Report Wizard</th><td>Fields from several tables and queries, grouping levels with intervals, sort order, Summary Options with percent of total, and the Stepped, Block and Outline layouts</td></tr>
           <tr><td class="sel" aria-hidden="true"></td><th scope="row">PivotTable and PivotChart</th><td>Back as form views, after Access 2013 took them away</td></tr>
           <tr><td class="sel" aria-hidden="true"></td><th scope="row">Import Objects</th><td>A dialog laid out like the one in Access, with a tab for each kind of object: tables, queries and relationships straight from the .accdb; forms, reports, macros and modules through an export module</td></tr>
 <tr><td class="sel" aria-hidden="true"></td><th scope="row">Linked tables and the Linked Table Manager</th><td>SQL Server, PostgreSQL and MySQL tables linked from the Data menu, with the arrow in the Navigation Pane and names such as <code>dbo_Customers</code>; Refresh, Relink and Convert to Local Table; the Write Conflict dialog when someone else changed a record. With Desktop and Server</td></tr>
 <tr><td class="sel" aria-hidden="true"></td><th scope="row">Pass-through queries</th><td>The server's own SQL, sent as written, with Returns Records, ODBC Timeout and Max Records</td></tr>
-          <tr><td class="sel" aria-hidden="true"></td><th scope="row">Macros</th><td>Macro Design with If blocks, groups and submacros; AutoExec as the database opens; macros behind events; <code>DoCmd.RunMacro</code> from code</td></tr>
+          <tr><td class="sel" aria-hidden="true"></td><th scope="row">Macros</th><td>Macro Design with If blocks, groups and submacros; AutoExec as the database opens; macros behind events; <code>DoCmd.RunMacro</code> from code; Convert to VBA</td></tr>
+          <tr><td class="sel" aria-hidden="true"></td><th scope="row">Email and web calls</th><td><code>DoCmd.SendObject</code> and the EMailDatabaseObject action send email without Outlook, through your own Brevo account. <code>MSXML2.XMLHTTP</code> and <code>WinHttp</code> call web services as they do in Access, sent through the server</td></tr>
           <tr><td class="sel" aria-hidden="true"></td><th scope="row">VBA editor</th><td>Form events, <code>DoCmd</code>, <code>DLookup</code> and DAO recordsets, with breakpoints, F8 stepping and the Immediate window</td></tr>
           <tr><td class="sel" aria-hidden="true"></td><th scope="row">Help and F1</th><td>A Help button and F1 open the user guide, the programmer's guide and <em>Access compared</em> inside the app, with a search across all three. F1 goes to the section for what's in front of you</td></tr>
           <tr><td class="sel" aria-hidden="true"></td><th scope="row">Tabbed Documents and Overlapping Windows</th><td>Both, chosen in Options as in Access, with Size to Fit Form, tile and cascade</td></tr>
@@ -211,7 +216,7 @@
       </details>
       <details>
         <summary>Does it do reports?</summary>
-        <p>Yes: grouping, totals, page numbers and Print Preview with page size, margins and orientation. Subreports, Can Grow and Can Shrink, and a module behind each report with its events. Print them, or save them as PDF from the print dialog, and open them from code with <code>DoCmd.OpenReport</code>. Reports come across from Access with the export module.</p>
+        <p>Yes: grouping, totals, page numbers and Print Preview with page size, margins and orientation. Subreports, Can Grow and Can Shrink, and a module behind each report with its events. Print them or save them as PDF, from the command bar or from code with <code>DoCmd.OutputTo</code>, and open them with <code>DoCmd.OpenReport</code>. The Report Wizard builds a grouped report with totals for you. Reports come across from Access with the export module.</p>
       </details>
     </div>
   </div>

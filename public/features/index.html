@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Features: worksheets, forms, reports, PivotTables and VBA | Tabila</title>
-<meta name="description" content="Everything in Tabila: worksheets on live data, tables and queries, linked SQL tables, forms, reports, PivotTables, PivotCharts, charts, macros, VBA with a debugger, an AI assistant, and sharing in a runtime.">
+<meta name="description" content="Everything in Tabila: worksheets on live data, tables and queries, linked SQL tables, forms and reports with wizards, rules, PivotTables, PivotCharts, charts, macros, VBA with a debugger, email and PDF from code, an AI assistant, and sharing in a runtime.">
 <meta property="og:title" content="Features: worksheets, forms, reports, PivotTables and VBA | Tabila">
-<meta property="og:description" content="Everything in Tabila: worksheets on live data, tables and queries, linked SQL tables, forms, reports, PivotTables, PivotCharts, charts, macros, VBA with a debugger, an AI assistant, and sharing in a runtime.">
+<meta property="og:description" content="Everything in Tabila: worksheets on live data, tables and queries, linked SQL tables, forms and reports with wizards, rules, PivotTables, PivotCharts, charts, macros, VBA with a debugger, email and PDF from code, an AI assistant, and sharing in a runtime.">
 <meta property="og:image" content="https://webaccessbuilder.com/img/og.png">
 <meta property="og:url" content="https://webaccessbuilder.com/features/">
 <link rel="canonical" href="https://webaccessbuilder.com/features/">
@@ -166,6 +166,8 @@
         <li>27 chart palettes, eleven of them checked for colour blindness, or make your own. Format a chart's series and points from code</li>
         <li>A look for each database: Classic or Modern controls, rounded corners, a focus highlight, a system colour and an accent, and a default font that its worksheets follow too</li>
           <li>Datasheet view is the form itself as a grid, so its code, combo boxes, validation and conditional formatting all work, with its own font, colours, gridlines and frozen columns</li>
+        <li>Control wizards, on as they are in Access: draw a button, a combo or list box, a subform or a Tree View, and a few questions set it up. A button can open a form at the matching record, find, save, delete, preview or email a report, or save one as PDF. Right-click it later for Build with wizard…</li>
+        <li>Rules on the property sheet, in place of event code: Visible When, Enabled When, Locked When and Required When on a control, and Allow Edits When on the form, built with a condition picker. They're worked out row by row in a continuous form, and the locking and required rules hold in Datasheet view too</li>
         <li>Find and Replace, Filter by Form, and Print for the current record or all of them</li>
         <li>A Barcode control for forms and reports: QR Code, Code 128, Code 39, EAN-13, UPC-A and more, from a field or an expression</li>
         <li>Calculated controls such as <code>=[Quantity]*[Unit Price]</code> and <code>=Sum([Line Total])</code></li>
@@ -178,6 +180,8 @@
         <button role="tab" type="button" aria-selected="true" data-img="form-view" data-alt="A single form for one order, with its order lines in a subform and the order's total worked out underneath">Form</button>
         <button role="tab" type="button" aria-selected="false" data-img="continuous-form" data-alt="A continuous form of products with combo boxes and check boxes, and low stock shaded by conditional formatting">Continuous</button>
         <button role="tab" type="button" aria-selected="false" data-img="form-design" data-alt="Form Design view with the field list and property sheet">Design</button>
+        <button role="tab" type="button" aria-selected="false" data-img="button-wizard" data-alt="The Command Button Wizard over a form in Design view: Report Operations chosen, with Preview Report, Print Report, Save Report as PDF and Email Report">Wizard</button>
+        <button role="tab" type="button" aria-selected="false" data-img="rule-picker" data-alt="The condition picker for the Shipped Date box's Required When rule: Status equals Shipped, written as [Status] = &quot;Shipped&quot;, with the Rules group on the property sheet beside it">Rules</button>
         <button role="tab" type="button" aria-selected="false" data-img="conditional-formatting" data-w="1136" data-h="560" data-alt="The Conditional Formatting Rules Manager, with a rule written as an expression">Formatting</button>
         <button role="tab" type="button" aria-selected="false" data-img="chart-dashboard" data-alt="A form with two Chart controls, a doughnut of sales by customer city and columns of sales by salesperson, and a combo box that changes their palette from code">Charts</button>
         <button role="tab" type="button" aria-selected="false" data-img="treeview-listview" data-alt="A form with a Tree View of categories and their products, filled by VBA, and the chosen product's details beside it">Tree View</button>
@@ -195,14 +199,16 @@
   <div class="wrap feature-grid">
     <div class="feature-text">
       <h2 id="reports-title">Reports</h2>
-      <p>Lay out a report in the sections Access uses, group and total it in the Group, Sort, and Total pane, then check the pages in Print Preview before printing.</p>
+      <p>Let the Report Wizard lay out a grouped report with its totals, or lay one out yourself in the sections Access uses and group it in the Group, Sort, and Total pane. Check the pages in Print Preview, then print or save a PDF.</p>
       <ul class="ticks">
+        <li>The Report Wizard, with no code: fields from one or more tables or queries, joined by their relationships; up to four grouping levels; Sum, Avg, Min and Max with a percent of the total; Stepped, Block or Outline. Build with wizard… opens it again with your choices</li>
         <li>Report Header and Footer, Page Header and Footer, and a header and footer for each group</li>
         <li>Group by value, first letters, ranges, or dates by week, month, quarter or year</li>
         <li>Sum, Average, Count, Max and Min in every group footer, plus Running Sum and Hide Duplicates</li>
         <li>Subreports linked by master and child fields, and Can Grow and Can Shrink on text boxes and sections</li>
         <li>A module behind each report: Open, No Data, Page, and each section's Format and Print events</li>
-        <li>A4, A3, A5, Letter or Legal, portrait or landscape; print, or save as PDF</li>
+        <li>A4, A3, A5, Letter or Legal, portrait or landscape</li>
+        <li>A PDF file in one click, or from code: <code>DoCmd.OutputTo</code> with <code>acFormatPDF</code>, or attached to an email with <code>DoCmd.SendObject</code></li>
         <li><code>DoCmd.OpenReport</code> from code, filtered to the records you choose, and reports imported from Access</li>
       </ul>
     </div>
@@ -210,6 +216,8 @@
       <div class="viewbar" role="tablist" aria-label="Report screens">
         <button role="tab" type="button" aria-selected="true" data-img="report-view" data-alt="A report of sales grouped by category, with a subtotal for each category">Report</button>
         <button role="tab" type="button" aria-selected="false" data-img="report-preview" data-alt="Print Preview of the report on an A4 page, with page size, margins and zoom on the command bar">Print Preview</button>
+        <button role="tab" type="button" aria-selected="false" data-img="report-wizard" data-alt="The Report Wizard's Grouping levels step: Sales Details grouped by Category Name, then by Order Date by year, with a preview of the levels">Report Wizard</button>
+        <button role="tab" type="button" aria-selected="false" data-img="report-wizard-result" data-alt="The report the wizard made: sales for each category and year, with the quantity and sales summed and each as a percent of the total">Wizard's report</button>
         <button role="tab" type="button" aria-selected="false" data-img="report-design" data-alt="Report Design view with its sections and the Group, Sort, and Total pane">Design</button>
       </div>
       <div class="frame" role="tabpanel">
@@ -246,15 +254,17 @@
   <div class="wrap feature-grid">
     <div class="feature-text">
       <h2 id="code-title">No code, macros, or VBA</h2>
-      <p>Forms, queries and worksheets need no code at all. Add a macro when a button should do something. Write VBA when you need more, in an editor with IntelliSense as you type, and breakpoints, stepping, Locals, Watches and the Immediate window.</p>
+      <p>Forms, queries and worksheets need no code at all, and the wizards and rules cover much of what used to. Add a macro when a button should do something. Write VBA when you need more, in an editor with IntelliSense as you type, and breakpoints, stepping, Locals, Watches and the Immediate window.</p>
       <ul class="ticks">
         <li>Excel's <code>Workbook</code>, <code>Worksheet</code> and <code>Range</code> on a Spreadsheet control, and worksheet change events</li>
         <li>Form and control events, <code>Me</code>, <code>DoCmd</code>, <code>MsgBox</code> and <code>InputBox</code></li>
         <li><code>DLookup</code>, <code>DCount</code> and DAO recordsets: <code>Edit</code>, <code>AddNew</code>, <code>Update</code>, <code>FindFirst</code></li>
-        <li>More of <code>DoCmd</code>: <code>FindRecord</code>, <code>SearchForRecord</code>, <code>SetFilter</code>, and <code>OutputTo</code> and <code>TransferSpreadsheet</code> to export as a download; and the <code>Screen</code> and <code>Application</code> objects</li>
+        <li>More of <code>DoCmd</code>: <code>FindRecord</code>, <code>SearchForRecord</code>, <code>SetFilter</code>, and <code>OutputTo</code> and <code>TransferSpreadsheet</code> to export as a download, including PDF; and the <code>Screen</code> and <code>Application</code> objects</li>
           <li>Compile errors as VBA shows them: “Compile error: Expected: Then or GoTo”</li>
         <li>Transactions from code: <code>BeginTrans</code>, <code>CommitTrans</code> and <code>Rollback</code></li>
-        <li>Macros too: Macro Design with If blocks and submacros, AutoExec, macros behind events, and <code>DoCmd.RunMacro</code></li>
+        <li>Email from code: <code>DoCmd.SendObject</code>, and the EMailDatabaseObject macro action, send a message with a report, query, table or form attached as PDF, Excel, HTML or text, through your own Brevo account. Not in the demo</li>
+        <li>Web services from VBA: <code>MSXML2.XMLHTTP</code>, <code>ServerXMLHTTP</code> and <code>WinHttp</code>, sent through the server. API keys stay on the server, named in code as <code>{key:Weather}</code> and only sent to the site they're for. Not in the demo</li>
+        <li>Macros too: Macro Design with If blocks and submacros, AutoExec, macros behind events, and <code>DoCmd.RunMacro</code>. Convert to VBA turns one into code</li>
         <li>Explain Error and Fix Error: AI says what went wrong and offers a fix you can apply. The <a href="#assistant">assistant</a> writes modules and macros too</li>
         <li>Stored procedures, written in VBA: a server module runs on the server as one transaction, so a job on thousands of records is one call, and all of it happens or none of it</li>
         <li>Modern VBA: class constructors, <code>Try … Catch</code>, <code>$"…"</code> strings, inline functions and <code>+=</code>, with older code running as it is (<a href="/vba/#modern">more</a>)</li>
@@ -283,23 +293,25 @@
   <div class="wrap feature-grid">
     <div class="feature-text">
       <h2 id="assistant-title">An assistant that builds it with you</h2>
-      <p>Say what you need in plain words: a table, a query, a form, a report, or a small application. The assistant looks at what's in your database, shows you a plan, and builds it only when you say go ahead.</p>
+      <p>Vibe coding, with code you can still find and read afterwards. Open the assistant beside whatever you're working on, select a form, a control or a query, and say what you need. A small change comes back as a diff to Apply or Cancel; a bigger build as a plan to approve.</p>
       <ul class="ticks">
-        <li>It makes tables, relationships, queries, forms, reports, macros and code with the same designers you'd use, so you can open and change everything afterwards</li>
-        <li>Nothing changes until you approve its plan. Don't like the plan? Say what to change</li>
-        <li>Its last build can be undone: what it made is removed, and what it changed is put back as it was</li>
+        <li>It starts from your selection: “With the button cmdShip on form Orders, I want…”. The Event tab on the property sheet has a Describe a change… box too</li>
+        <li>Nothing changes until you click Apply. Before you see a change, it checks that the code compiles in VBA, Python or JavaScript, that the forms, controls and fields it names exist, and that no event is handled in two languages</li>
+        <li>It makes tables, queries, forms, reports, macros and event code with the same designers you'd use, so you can open and change everything afterwards</li>
+        <li>What does this do? explains a control, form, query, macro or procedure in plain words. The one-line summary above it needs no AI</li>
+        <li>It converts an event or a module between VBA, Python and JavaScript, keeping the original as comments, and turns a macro into code</li>
+        <li>Undo removes what it made and puts back what it changed</li>
         <li>It's sent the design of your database, not the records. If it wants to see a few rows of a table it asks, each time, and you can say no</li>
-        <li>For Admins only. Users and Guests never see it</li>
-        <li>It can be switched off for an account, and then its buttons aren't there at all</li>
+        <li>For Admins only. Users and Guests never see it. It uses an Anthropic API key of your own; without one, everything else works as it did</li>
         <li>In the code window, Explain Error and Fix Error say what went wrong and offer a fix</li>
       </ul>
-      <p class="feature-note">The assistant is new, and it's an AI: it can be wrong, so look over what it makes. It isn't part of the public demo.</p>
+      <p class="feature-note">The assistant is new, and it's an AI: it can be wrong, so read what it proposes. It isn't part of the public demo.</p>
     </div>
     <figure class="shot">
       <div class="frame">
-        <a href="/img/assistant-full@2x.webp" target="_blank" rel="noopener"><img src="/img/assistant.webp" srcset="/img/assistant.webp 1136w, /img/assistant@2x.webp 2272w" sizes="(min-width: 1100px) 760px, 94vw" width="1136" height="682" loading="lazy" alt="The Assistant: a request in plain words to keep track of supplier deliveries, and its plan of a table, a relationship, a query, a form, a report and a menu button, waiting for Go ahead"></a>
+        <a href="/img/assistant-full@2x.webp" target="_blank" rel="noopener"><img src="/img/assistant.webp" srcset="/img/assistant.webp 1136w, /img/assistant@2x.webp 2272w" sizes="(min-width: 1100px) 760px, 94vw" width="1136" height="682" loading="lazy" alt="The Orders form in Design view with the Assistant open beside it. The request, starting from the selected button, asks for it to ask first and then email the customer; the proposed change to the button's Click procedure is shown line by line, with Apply and Cancel"></a>
       </div>
-      <figcaption>A plan, waiting for Go ahead. This picture was made with a scripted stand-in for the AI, to show the steps.</figcaption>
+      <figcaption>A proposed change, waiting for Apply. This picture was made with a scripted stand-in for the AI, to show the steps.</figcaption>
     </figure>
   </div>
 </section>
@@ -397,7 +409,7 @@
     <h2 id="roadmap-title">Still to come</h2>
     <ul>
       <li><strong>Data macros</strong> on tables, and indexes over several fields</li>
-      <li><strong>Reports as PDF files</strong> made on the server, and reports in columns</li>
+      <li><strong>Reports in columns</strong></li>
       <li><strong>Desktop and Server</strong>, to buy: Desktop for Windows first, then Mac and Linux</li>
       <li><strong>Stored procedures on a schedule</strong></li>
     </ul>

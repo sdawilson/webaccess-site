@@ -14,6 +14,7 @@ const list = [
   ['report-view', null], ['report-preview', null], ['report-design', null], ['chart-dashboard', null], ['treeview-listview', null], ['help-guides', null],
   ['demo-signin', null], ['demo-menu', null], ['demo-dashboard', null], ['demo-orders', null], ['share', null], ['runtime-view', null], ['macro-design', null], ['relationships', null], ['spreadsheet', null], ['spreadsheet-design', null], ['spreadsheet-code', null], ['spreadsheet-runtime', null],
   ['appearance', null], ['assistant', null], ['listview', null],
+  ['report-wizard', null], ['report-wizard-result', null], ['button-wizard', null], ['rule-picker', null],
   ['barcode', null], ['server-module', null],
   ['event-msgbox', null], ['event-form', null], ['event-boxes', null], ['choose-builder', null], ['event-python', null], ['event-js', null],
   ['link-connection', null], ['link-tables', null], ['linked-query', null], ['linked-manager', null], ['write-conflict', null],
@@ -32,6 +33,7 @@ const crops = {
   'share': [0, 44, 1200, 720],
   'appearance': [232, 370, 780, 468], // Tools > Options: the Appearance section of the dialog
   'assistant': DOC, 'listview': DOC,
+  'report-wizard': DOC, 'report-wizard-result': DOC, 'button-wizard': DOC, 'rule-picker': DOC,
   'barcode': DOC, 'server-module': DOC,
   'event-msgbox': DOC, 'event-form': DOC, 'event-boxes': DOC, 'choose-builder': DOC, 'event-python': DOC, 'event-js': DOC,
   // linked tables (linked-shoot.mjs): the linked tables' arrows in the Navigation Pane matter

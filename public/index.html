@@ -150,21 +150,44 @@
     <div class="level-grid">
       <article class="level">
         <p class="level-tag">No code</p>
-        <h3>Point and click</h3>
-        <p>A form or report from a table in one click, drag-and-drop designers, the query grid, and Click Actions on buttons.</p>
+        <h3>Point, click and answer a few questions</h3>
+        <p>Drag-and-drop designers and the query grid. Wizards for buttons, combo boxes, subforms, tree views and grouped reports with totals; where a wizard needs code, it writes plain VBA you can read. Rules on the property sheet, such as <em>Visible When</em> and <em>Required When</em>, in place of event code.</p>
       </article>
       <article class="level">
         <p class="level-tag">Low code</p>
         <h3>Macros and expressions</h3>
-        <p>Access's macro actions with If and Else, the Expression Builder, and Explain Error when something goes wrong.</p>
+        <p>Access's macro actions with If and Else, and the Expression Builder. Turn a macro into code when it outgrows itself, and Explain Error when something goes wrong.</p>
       </article>
       <article class="level">
         <p class="level-tag">Full code</p>
         <h3>VBA, Python and JavaScript</h3>
-        <p>The VBA you have runs as it is, with a debugger. Write any event in Python or JavaScript instead, with their libraries. <a href="/vba/">The code environment</a></p>
+        <p>The VBA you have runs as it is, with a debugger. Write any event in Python or JavaScript instead. Send email, call web services and save reports as PDF from code. <a href="/vba/">The code environment</a></p>
       </article>
     </div>
-    <p class="level-preview"><span class="pill">Preview</span> The assistant: describe a change, review its plan, then open the form or code it made and change it by hand. For Admins who have it switched on; not in the public demo.</p>
+  </div>
+</section>
+
+<!-- ============ Vibe coding, without the day-two problem ============ -->
+<section class="feature vibe" id="vibe" aria-labelledby="vibe-title">
+  <div class="wrap feature-grid">
+    <div class="feature-text">
+      <p class="level-tag"><span class="pill">Preview</span> The assistant</p>
+      <h2 id="vibe-title">Vibe coding, without the day-two problem</h2>
+      <p>Say what you want in plain words and it's built. The trouble with most AI builders comes the day after: generated code nobody can read, and every fix another round of prompts. Here the assistant makes what you would have made: a form, a report, a query, or a few lines in the event behind a button.</p>
+      <ul class="ticks">
+        <li><strong>It starts from what you've selected.</strong> Pick a button and finish the sentence: “With the button cmdShip on form Orders, I want it to ask first, then email the customer”</li>
+        <li><strong>You see every line before it changes.</strong> Its change is shown as a diff, with Apply and Cancel. First it checks that the code compiles, that the names exist, and that no event is handled twice. Undo puts it all back</li>
+        <li><strong>The code is where you'd look for it.</strong> Behind the form, report or control that runs it, as an event procedure. Ask “What does this do?” about anything, including code you inherited</li>
+        <li><strong>In the language you like.</strong> VBA, Python or JavaScript, event by event. It converts between them and keeps the original as comments</li>
+      </ul>
+      <p class="feature-note">It uses an Anthropic API key of your own, and sees the design of your database, not the records. It's new and it's an AI, so read what it proposes. It isn't in the public demo; the wizards and rules need no AI at all. <a href="/features/#assistant">More about the assistant</a></p>
+    </div>
+    <figure class="shot">
+      <div class="frame">
+        <a href="/img/assistant-full@2x.webp" target="_blank" rel="noopener"><img src="/img/assistant.webp" srcset="/img/assistant.webp 1136w, /img/assistant@2x.webp 2272w" sizes="(min-width: 1100px) 760px, 94vw" width="1136" height="682" loading="lazy" alt="The Orders form in Design view with the Assistant open beside it. The request, starting from the selected button, asks for it to ask first and then email the customer; the proposed change to the button's Click procedure is shown line by line, with Apply and Cancel"></a>
+      </div>
+      <figcaption>A proposed change, waiting for Apply. This picture was made with a scripted stand-in for the AI, to show the steps.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -249,7 +272,7 @@
       </details>
       <details>
         <summary>What does the AI assistant see?</summary>
-        <p>It's in preview, for Admins who have it switched on, and isn't in the public demo (the demo has Explain Error and Fix Error, within a small allowance). It sees the design of your database: fields, queries, forms, reports, macros and code, not the records. If a few rows would help, it asks first, each time, and shows up to five if you allow it. It runs on Anthropic's Claude, and nothing it plans is built until you approve it.</p>
+        <p>It's in preview, and isn't in the public demo (the demo has Explain Error and Fix Error, within a small allowance). It sees the design of your database: fields, queries, forms, reports, macros and code, not the records. If a few rows would help, it asks first, each time, and shows up to five if you allow it. It runs on Anthropic's Claude, with an API key of your own, and nothing changes until you click Apply on its proposed change, or approve its plan for a bigger build.</p>
       </details>
     </div>
   </div>

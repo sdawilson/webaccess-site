@@ -197,12 +197,15 @@
         <li>Excel's <code>Workbook</code>, <code>Worksheet</code> and <code>Range</code> on a Spreadsheet control, and worksheet change events</li>
         <li>Form and control events, <code>Me</code>, <code>DoCmd</code>, <code>MsgBox</code> and <code>InputBox</code></li>
         <li><code>DLookup</code>, <code>DCount</code> and DAO recordsets: <code>Edit</code>, <code>AddNew</code>, <code>Update</code>, <code>FindFirst</code></li>
-        <li>More of <code>DoCmd</code>: <code>FindRecord</code>, <code>SearchForRecord</code>, <code>SetFilter</code>, and <code>OutputTo</code> and <code>TransferSpreadsheet</code> to export as a download; and the <code>Screen</code> and <code>Application</code> objects</li>
+        <li>More of <code>DoCmd</code>: <code>FindRecord</code>, <code>SearchForRecord</code>, <code>SetFilter</code>, and <code>OutputTo</code> and <code>TransferSpreadsheet</code> to export as a download, including PDF; and the <code>Screen</code> and <code>Application</code> objects</li>
           <li>Compile errors as VBA shows them: “Compile error: Expected: Then or GoTo”</li>
         <li>Stored procedures, written in VBA: a server module runs on the server as one transaction, so a job on thousands of records is one call, and all of it happens or none of it</li>
         <li>Transactions from code: <code>BeginTrans</code>, <code>CommitTrans</code> and <code>Rollback</code></li>
-        <li>Macros too: Macro Design with If blocks and submacros, AutoExec, macros behind events, and <code>DoCmd.RunMacro</code></li>
-        <li>Explain Error and Fix Error: AI says what went wrong and offers a fix you can apply. The <a href="/features/#assistant">assistant</a> writes modules and macros too</li>
+        <li><code>DoCmd.SendObject</code> sends email, with a report or a table attached as PDF, Excel, HTML or text, through your own Brevo account</li>
+        <li><code>MSXML2.XMLHTTP</code> and <code>WinHttp</code> call web services, sent through the server, with API keys kept there and named as <code>{key:Weather}</code></li>
+        <li>Macros too: Macro Design with If blocks and submacros, AutoExec, macros behind events, and <code>DoCmd.RunMacro</code>. Convert to VBA turns a macro into code</li>
+        <li>Wizards that write VBA you can read: the Command Button, Combo Box and Tree View wizards put a short event procedure behind the control</li>
+        <li>Explain Error and Fix Error: AI says what went wrong and offers a fix you can apply. The <a href="/#vibe">assistant</a> writes event code too, shown as a diff you Apply or Cancel</li>
         <li>References for JavaScript and Python libraries: statistics, UK bank holidays, coordinates, pandas, NumPy, Matplotlib and more</li>
       </ul>
     </div>
@@ -229,7 +232,7 @@
       <p>It's VBA, but it isn't Windows. These are the things to know before you bring code across.</p>
     </div>
     <dl class="extras extras-wide">
-      <div><dt>No Windows API</dt><dd><code>Declare</code> statements and <code>CreateObject</code> for desktop applications have nothing to call in a browser. <code>Dictionary</code> and <code>RegExp</code> are built in.</dd></div>
+      <div><dt>No Windows API</dt><dd><code>Declare</code> statements and <code>CreateObject</code> for desktop applications such as Outlook have nothing to call in a browser. <code>Dictionary</code>, <code>RegExp</code> and the web request objects are built in, and <code>SendObject</code> sends email without Outlook.</dd></div>
       <div><dt>Files are the browser's</dt><dd>Code can't read or write the disk directly. Imports and exports go through the browser's file picker and downloads.</dd></div>
       <div><dt>Not Excel's whole object model</dt><dd>Workbook, Worksheet, Range and ListObject are there for the Spreadsheet control. Charts, shapes and other Office applications are not.</dd></div>
       <div><dt>Python and JavaScript where you'd use a DLL</dt><dd>Where desktop code would call a DLL, write a Python or JavaScript module and call its functions from VBA. They run in a sandbox, with no access to the network or your files.</dd></div>
