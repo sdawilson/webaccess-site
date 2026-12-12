@@ -122,33 +122,51 @@ function render(md) {
 
 // ---------- page template (matches public/index.html) ----------
 
-const head = (title, description, canonical) => `<!doctype html>
+const head = (title, description, canonical, breadcrumbs) => `<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} · Tabila</title>
+<title>${esc(title)} | Tabila Guides</title>
 <meta name="description" content="${esc(description)}">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Tabila">
+<meta property="og:title" content="${esc(title)} | Tabila Guides">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="https://webaccessbuilder.com/img/og.png">
+<meta property="og:url" content="https://webaccessbuilder.com${canonical}">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://webaccessbuilder.com${canonical}">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/img/brand/favicon-tabila.svg" type="image/svg+xml">
 <link rel="icon" href="/img/brand/logo-mark-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/img/brand/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map(([name, item], i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name,
+    item: `https://webaccessbuilder.com${item}`,
+  })),
+})}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="titlebar">
   <div class="titlebar-inner">
-    <a class="wordmark" href="/"><img src="/img/brand/logo-white.svg" alt="Tabila" width="129" height="30"></a>
+    <a class="wordmark" href="/"><img src="/img/brand/logo.svg" alt="Tabila" width="129" height="30"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
     <nav id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="/access/">From Access</a></li>
-        <li><a href="/excel/">From Excel</a></li>
-        <li><a href="/features/">Designer</a></li>
+        <li><a href="/access/">Access to Web</a></li>
+        <li><a href="/excel/">Excel &amp; Web VBA</a></li>
+        <li><a href="/features/">All-in-One RAD</a></li>
         <li><a href="/vba/">Code</a></li>
         <li><a href="/compare/">Compare</a></li>
         <li><a href="/pricing/">Pricing</a></li>
@@ -162,10 +180,52 @@ const head = (title, description, canonical) => `<!doctype html>
 
 const foot = `
 <footer class="site-footer">
-  <div class="wrap footer-grid">
-    <p class="wordmark wordmark-small"><img src="/img/brand/logo-white.svg" alt="Tabila" width="103" height="24"></p>
-    <p>© 2026 Simon Wilson. Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Tabila is an independent product and isn't affiliated with or endorsed by Microsoft.</p>
-    <p class="footer-links"><a href="/access/">From Access</a> <a href="/excel/">From Excel</a> <a href="/features/">Designer</a> <a href="/vba/">Visual Basic</a> <a href="/python/">Python and JavaScript</a> <a href="/compare/">Compare</a> <a href="/pricing/">Pricing</a> <a href="/screenshots/">Screenshots</a> <a href="/guides/">Guides</a> <a href="/features/#suggest">Suggest a feature</a> <a href="/pricing/#contact">Contact</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></p>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="wordmark wordmark-small" href="/"><img src="/img/brand/logo-white.svg" alt="Tabila" width="112" height="26"></a>
+        <p>Database, forms, reports, worksheets and code — on your desktop or in a web browser.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Use cases</h4>
+          <ul>
+            <li><a href="/access/">Access to Web</a></li>
+            <li><a href="/excel/">Excel &amp; Web VBA</a></li>
+            <li><a href="/features/">All-in-One RAD</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="/vba/">Code (VBA, Python &amp; JS)</a></li>
+            <li><a href="/python/">Python &amp; JavaScript</a></li>
+            <li><a href="/screenshots/">Screenshots</a></li>
+            <li><a href="/compare/">Compare</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/">All Guides</a></li>
+            <li><a href="/guides/user-guide/">User Guide</a></li>
+            <li><a href="/guides/programmers-guide/">Programmer's Guide</a></li>
+            <li><a href="/guides/code-by-example/">Code by Example</a></li>
+            <li><a href="/guides/access-differences/">Compared with Access</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>© 2026 Simon Wilson. Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Tabila is an independent product and isn't affiliated with or endorsed by Microsoft.</p>
+      <div class="footer-legal-links">
+        <a href="/features/#suggest">Suggest a feature</a>
+        <a href="/pricing/#contact">Contact</a>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+      </div>
+    </div>
   </div>
 </footer>
 <script src="/js/menu.js" defer></script>
@@ -177,7 +237,7 @@ const foot = `
 function guidePage(g, { html, toc }) {
   const others = GUIDES.map((o) => `<li><a href="/guides/${o.slug}/"${o === g ? ' aria-current="page"' : ''}>${esc(o.title)}</a></li>`).join('');
   const onPage = toc.map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join('');
-  return head(g.title, g.blurb, `/guides/${g.slug}/`) + `
+  return head(g.title, g.blurb, `/guides/${g.slug}/`, [['Tabila', '/'], ['Guides', '/guides/'], [g.title, `/guides/${g.slug}/`]]) + `
 <main id="main" class="guide">
   <div class="wrap guide-grid">
     <aside class="guide-side" aria-label="Guides">
@@ -198,22 +258,56 @@ ${html}
 ` + foot;
 }
 
+const GUIDE_TAGS = {
+  'user-guide': 'Manual 01 · Foundations',
+  'programmers-guide': 'Manual 02 · Reference',
+  'code-by-example': 'Manual 03 · Tested Recipes',
+  'access-differences': 'Manual 04 · Compatibility',
+};
+
 function indexPage() {
   const items = GUIDES.map((g) => `
-      <li>
+      <article class="guide-card">
+        <div class="guide-card-top">
+          <span class="guide-tag">${esc(GUIDE_TAGS[g.slug] || 'Manual')}</span>
+          <span class="guide-slug">/guides/${g.slug}/</span>
+        </div>
         <h2><a href="/guides/${g.slug}/">${esc(g.title)}</a></h2>
         <p>${esc(g.blurb)}</p>
-      </li>`).join('');
-  return head('Guides', 'How to use Tabila: the user guide, the programmer\'s guide, code by example, and how it compares with Microsoft Access.', '/guides/') + `
-<main id="main" class="guides-index">
-  <div class="wrap">
-    <div class="section-head">
-      <h1>Guides</h1>
-      <p>They assume you know Microsoft Access, and say where Tabila works differently.</p>
+        <a class="link-arrow" href="/guides/${g.slug}/">Open ${esc(g.title)}</a>
+      </article>`).join('');
+  return head('Guides', 'Practical Tabila manuals for Access builders, Excel teams and developers: User Guide, Programmer\'s Guide, Code by Example, and Compared with Access.', '/guides/', [['Tabila', '/'], ['Guides', '/guides/']]) + `
+<main id="main">
+  <section class="pagehead" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="kicker">Documentation · Built live from the product</p>
+      <h1 id="page-title">Tabila Guides</h1>
+      <p class="lede">Practical manuals for Microsoft Access builders, Excel teams and app developers — generated directly from the app documentation so every reference stays accurate.</p>
+      <div class="cards-3">
+        <div class="step-tile">
+          <div class="step-n">Coming from Access</div>
+          <h3><a href="/guides/access-differences/">Start with Compared with Access</a></h3>
+          <p>Check compatibility, import steps, and what differs in VBA and SQL.</p>
+        </div>
+        <div class="step-tile">
+          <div class="step-n">Coming from Excel</div>
+          <h3><a href="/guides/code-by-example/">User Guide + Code by Example</a></h3>
+          <p>Bind a Spreadsheet control to live records and adapt worksheet VBA for the browser.</p>
+        </div>
+        <div class="step-tile">
+          <div class="step-n">Building new RAD apps</div>
+          <h3><a href="/guides/user-guide/">User Guide + Programmer's Guide</a></h3>
+          <p>Learn tables, forms, reports, rules, and VBA, Python or JavaScript event procedures.</p>
+        </div>
+      </div>
     </div>
-    <ul class="guide-cards">${items}
-    </ul>
-  </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="guides-grid">${items}
+      </div>
+    </div>
+  </section>
 </main>
 ` + foot;
 }

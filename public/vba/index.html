@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Visual Basic in a web browser, with Python and JavaScript beside it | Tabila</title>
-<meta name="description" content="Write VBA in a web browser: forms with controls and events, class constructors and modern syntax, or write any event in Python or JavaScript instead. Nothing to install, and a demo to try it in.">
-<meta property="og:title" content="Visual Basic in a web browser, with Python and JavaScript beside it | Tabila">
-<meta property="og:description" content="Write VBA in a web browser: forms with controls and events, class constructors and modern syntax, or write any event in Python or JavaScript instead. Nothing to install, and a demo to try it in.">
+<title>VBA on the Web — Plus Python &amp; JavaScript Behind Your Forms | Tabila</title>
+<meta name="description" content="Write classic or modern VBA in a web browser with breakpoints and stepping, or write any form or report event in Python (pandas, NumPy, Matplotlib) or JavaScript. Nothing to install.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Tabila">
+<meta property="og:title" content="VBA on the Web — Plus Python &amp; JavaScript Behind Your Forms | Tabila">
+<meta property="og:description" content="Run VBA in a web browser with a full debugger, modern syntax, and Python &amp; JavaScript as first-class event languages.">
 <meta property="og:image" content="https://webaccessbuilder.com/img/og.png">
 <meta property="og:url" content="https://webaccessbuilder.com/vba/">
 <link rel="canonical" href="https://webaccessbuilder.com/vba/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/img/brand/favicon-tabila.svg" type="image/svg+xml">
 <link rel="icon" href="/img/brand/logo-mark-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/img/brand/apple-touch-icon.png">
@@ -22,14 +24,25 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "VideoObject",
- "name": "VBA, Python and JavaScript in Tabila",
- "description": "A 1 minute 41 second tour of the languages in Tabila: VBA with class constructors and modern syntax, the JavaScript and Python libraries in References, a Python module called from VBA, an event written in Python and one in JavaScript, a Matplotlib chart on a form, and JavaScript with fuzzy matching, all in a web browser.",
- "thumbnailUrl": "https://vz-c8b446fb-9c4.b-cdn.net/f3dac47b-11b0-404e-a191-9e936b59fb35/thumbnail.jpg",
- "uploadDate": "2026-11-29T22:32:00+00:00",
- "duration": "PT1M40S",
- "embedUrl": "https://iframe.mediadelivery.net/embed/803383/f3dac47b-11b0-404e-a191-9e936b59fb35",
- "contentUrl": "https://vz-c8b446fb-9c4.b-cdn.net/f3dac47b-11b0-404e-a191-9e936b59fb35/play_720p.mp4"
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Tabila", "item": "https://webaccessbuilder.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Code (VBA, Python & JavaScript)", "item": "https://webaccessbuilder.com/vba/" }
+   ]
+  },
+  {
+   "@type": "VideoObject",
+   "name": "VBA, Python and JavaScript in Tabila",
+   "description": "A 1 minute 40 second tour of the languages in Tabila: VBA with class constructors and modern syntax, JavaScript and Python libraries in References, a Python module called from VBA, events written in Python and JavaScript, and a Matplotlib chart on a form, all in a web browser.",
+   "thumbnailUrl": "https://vz-c8b446fb-9c4.b-cdn.net/f3dac47b-11b0-404e-a191-9e936b59fb35/thumbnail.jpg",
+   "uploadDate": "2026-11-29T22:32:00+00:00",
+   "duration": "PT1M40S",
+   "embedUrl": "https://iframe.mediadelivery.net/embed/803383/f3dac47b-11b0-404e-a191-9e936b59fb35",
+   "contentUrl": "https://vz-c8b446fb-9c4.b-cdn.net/f3dac47b-11b0-404e-a191-9e936b59fb35/play_720p.mp4"
+  }
+ ]
 }
 </script>
 </head>
@@ -38,13 +51,13 @@
 
 <header class="titlebar">
   <div class="titlebar-inner">
-    <a class="wordmark" href="/"><img src="/img/brand/logo-white.svg" alt="Tabila" width="129" height="30"></a>
+    <a class="wordmark" href="/"><img src="/img/brand/logo.svg" alt="Tabila" width="129" height="30"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button>
     <nav id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="/access/">From Access</a></li>
-        <li><a href="/excel/">From Excel</a></li>
-        <li><a href="/features/">Designer</a></li>
+        <li><a href="/access/">Access to Web</a></li>
+        <li><a href="/excel/">Excel &amp; Web VBA</a></li>
+        <li><a href="/features/">All-in-One RAD</a></li>
         <li><a href="/vba/" aria-current="page">Code</a></li>
         <li><a href="/compare/">Compare</a></li>
         <li><a href="/pricing/">Pricing</a></li>
@@ -57,187 +70,207 @@
 
 <main id="main">
 
-<section class="pagehead" aria-labelledby="page-title">
-  <div class="wrap">
-    <h1 id="page-title">Visual Basic, in a web browser</h1>
-    <p class="lede">If you learned to build software by drawing a form, dropping a button on it and writing its Click event, this will feel like home. The language is VBA, the forms and controls are the ones you know, and the result is a web application your team opens from a link. When you need more, Python and JavaScript sit beside it.</p>
-    <p class="hero-actions">
-      <a class="btn btn-primary" href="https://demo.webaccessbuilder.com" data-demo-link data-hit="demo" target="_blank" rel="noopener">Try the demo, no sign-up</a>
-      <a class="btn btn-ghost" href="/pricing/?notify=both#contact">Tell me when it's ready</a>
-    </p>
+<!-- ============ HERO ============ -->
+<section class="sub-hero" aria-labelledby="page-title">
+  <div class="wrap sub-hero-grid">
+    <div>
+      <p class="kicker">Full Code · VBA · Python · JavaScript</p>
+      <h1 id="page-title">VBA in a web browser — with Python and JavaScript as equal partners.</h1>
+      <p class="hero-lede">Draw a form, drop a button on it, and choose VBA, Python or JavaScript for its Click event right in Choose Builder. Every language reaches the same live forms, <code>DoCmd</code>, <code>MsgBox</code>, <code>DLookup</code> and recordsets, with nothing to install.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://demo.webaccessbuilder.com" data-demo-link data-hit="demo" target="_blank" rel="noopener">Step through code in demo</a>
+        <a class="btn btn-secondary" href="/python/">Python &amp; JavaScript details</a>
+      </div>
+      <p class="hero-meta">
+        <span>Browser VBA interpreter &amp; debugger</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>Python 3.14 &amp; JS sandboxed</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>Shared TempVars</span>
+      </p>
+    </div>
+
+    <div class="spectrum-preview" data-shot-views>
+      <div class="browser-chrome" aria-hidden="true">
+        <span class="chrome-dots"><i></i><i></i><i></i></span>
+        <span class="chrome-url">Choose Builder — VBA, Python or JavaScript</span>
+      </div>
+      <div class="browser-screen">
+        <a href="/img/choose-builder-full@2x.webp" target="_blank" rel="noopener" aria-label="Choose Builder: open full size">
+          <img src="/img/choose-builder.webp" srcset="/img/choose-builder.webp 1136w, /img/choose-builder@2x.webp 2272w" sizes="(min-width: 1020px) 620px, 94vw" width="1136" height="682" fetchpriority="high" alt="Choose Builder offering Macro Builder, Expression Builder, and Code Builder in VBA, Python or JavaScript">
+        </a>
+      </div>
+      <div class="sub-shot-strip" role="tablist" aria-label="Code languages">
+        <span class="sub-shot-label">Languages:</span>
+        <button class="sub-pill" type="button" role="tab" aria-selected="true" data-shot-btn data-img="choose-builder" data-url="Choose Builder — VBA, Python or JavaScript" data-alt="Choose Builder offering Macro Builder, Expression Builder, and Code Builder in VBA, Python or JavaScript">Choose Builder</button>
+        <button class="sub-pill" type="button" role="tab" aria-selected="false" data-shot-btn data-img="debugger" data-url="Code Window — VBA Debugger &amp; Breakpoints" data-alt="VBA paused at a breakpoint with the Locals and Immediate windows">VBA</button>
+        <button class="sub-pill" type="button" role="tab" aria-selected="false" data-shot-btn data-img="event-python" data-url="Code Window — Form_Restock.py (Python 3.14)" data-alt="A form's Python module calling DCount, DSum and MsgBox live">Python</button>
+        <button class="sub-pill" type="button" role="tab" aria-selected="false" data-shot-btn data-img="event-js" data-url="Code Window — Form_Restock.js (JavaScript)" data-alt="A form's JavaScript module awaiting DLookup and handling KeyDown">JavaScript</button>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="familiar" id="why-vba" aria-labelledby="why-vba-title">
+<!-- ============ THREE LANGUAGES SIDE BY SIDE ============ -->
+<section class="band" id="python" aria-labelledby="langs-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="why-vba-title">VBA never made it to the web. Until now.</h2>
-      <p>Millions of people know VBA, and what they've built with it is stuck on the desktop.</p>
+    <div class="section-header">
+      <p class="kicker">Mix languages on one form</p>
+      <h2 id="langs-title">Use the right language for each event</h2>
+      <p>One form can run its Load in VBA, a text box's After Update in Python, and a button's Click in JavaScript. VBA calls Python and JavaScript functions; Python and JavaScript call your VBA procedures and share TempVars.</p>
     </div>
-    <div class="datasheet-scroll" tabindex="0" role="region" aria-label="Where VBA stops, and what Tabila does">
-      <table class="datasheet stack">
+
+    <div class="cards-3">
+      <article class="card">
+        <span class="card-num">01 · Classic &amp; Modern VBA</span>
+        <h3>Your VBA, running on the web</h3>
+        <p>Existing Access &amp; Excel VBA runs as written, with breakpoints, F8 stepping, IntelliSense, Locals and Immediate — plus modern additions, server stored procedures, <code>SendObject</code> email and web calls.</p>
+        <div class="card-shot">
+          <a href="/img/debugger-full@2x.webp" target="_blank" rel="noopener"><img src="/img/debugger.webp" srcset="/img/debugger.webp 1136w, /img/debugger@2x.webp 2272w" sizes="(min-width: 1020px) 360px, 94vw" width="1136" height="682" loading="lazy" alt="VBA debugger paused at a breakpoint with Locals and Immediate windows"></a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="card-num">02 · Real Python 3.14</span>
+        <h3>Python behind forms &amp; reports</h3>
+        <p>Real Python in a browser sandbox calling <code>MsgBox</code>, <code>DoCmd</code>, <code>DSum</code> and recordsets live. Tick <code>pandas</code>, <code>NumPy</code>, <code>Matplotlib</code>, <code>SciPy</code>, <code>scikit-learn</code> and <code>Pillow</code> in References.</p>
+        <div class="card-shot">
+          <a href="/img/event-python-full@2x.webp" target="_blank" rel="noopener"><img src="/img/event-python.webp" srcset="/img/event-python.webp 1136w, /img/event-python@2x.webp 2272w" sizes="(min-width: 1020px) 360px, 94vw" width="1136" height="682" loading="lazy" alt="Python form module beside VBA and JavaScript in the Project panel"></a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="card-num">03 · JavaScript (async)</span>
+        <h3>Native JS in every browser</h3>
+        <p>Write <code>export async function</code> events calling <code>await DoCmd.OpenForm()</code> and <code>await DLookup()</code>, with built-in libraries for statistics, UK bank holidays, coordinates and fuzzy matching.</p>
+        <div class="card-shot">
+          <a href="/img/event-js-full@2x.webp" target="_blank" rel="noopener"><img src="/img/event-js.webp" srcset="/img/event-js.webp 1136w, /img/event-js@2x.webp 2272w" sizes="(min-width: 1020px) 360px, 94vw" width="1136" height="682" loading="lazy" alt="JavaScript form module calling DLookup and handling KeyDown"></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="callout-banner">
+      <div>
+        <h3>Want the full Python &amp; JavaScript reference?</h3>
+        <p>See live calls, Matplotlib charts on forms, browser compatibility notes, and how Tabila's Python differs from Python in Excel.</p>
+      </div>
+      <a class="btn btn-primary" href="/python/">Read Python &amp; JavaScript details</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHERE VBA STOPS VS TABILA ============ -->
+<section class="band band-paper" id="why-vba" aria-labelledby="why-vba-title">
+  <div class="wrap">
+    <div class="section-header">
+      <p class="kicker">Why browser VBA matters</p>
+      <h2 id="why-vba-title">VBA never made it to the web. Until now.</h2>
+      <p>Millions of people know VBA, and what they've built with it is stuck on Windows desktops.</p>
+    </div>
+    <div class="clean-table-wrap" tabindex="0" role="region" aria-label="Where VBA stops and what Tabila does">
+      <table class="clean-table">
         <thead>
-          <tr><th class="sel" aria-hidden="true"></th><th scope="col">Where VBA stops</th><th scope="col">In Tabila</th></tr>
+          <tr><th scope="col">Where desktop VBA stops</th><th scope="col">In Tabila</th></tr>
         </thead>
         <tbody>
-          <tr><td class="sel" aria-hidden="true"></td><td>VBA macros don't run in Excel for the web. Its scripts are written in TypeScript instead (<a href="https://learn.microsoft.com/en-us/office/dev/scripts/resources/vba-differences" rel="noopener" target="_blank">Microsoft</a>)</td><td>VBA runs in the browser, on an interpreter written for it. Nothing is installed</td></tr>
-          <tr><td class="sel" aria-hidden="true"></td><td>Access has no web version: its web apps were shut down in 2018 (<a href="https://support.microsoft.com/en-us/access/access-services-in-sharepoint-roadmap" rel="noopener" target="_blank">Microsoft</a>)</td><td>Forms, reports and their code open from a link, on Windows or a Mac</td></tr>
-          <tr><td class="sel" aria-hidden="true"></td><td>Microsoft has said VBA will stay but won't be developed further (<a href="https://nolongerset.com/will-officescripts-replace-vba/" rel="noopener" target="_blank">reported by No Longer Set</a>)</td><td>The language you know, moved on: class constructors, <code>Try … Catch</code>, <code>$"…"</code> strings and inline functions. And any event can be written in Python or JavaScript instead</td></tr>
-          <tr><td class="sel" aria-hidden="true"></td><td>Moving to the web usually means a new language, a framework, a server and a database</td><td>One tool. Draw the form, write the event, share the link</td></tr>
+          <tr><td>VBA macros don't run in Excel for the web; Office Scripts require TypeScript (<a href="https://learn.microsoft.com/en-us/office/dev/scripts/resources/vba-differences" rel="noopener" target="_blank">Microsoft</a>)</td><td class="col-tabila">VBA runs in the browser on an interpreter built for it — nothing installed</td></tr>
+          <tr><td>Microsoft Access has no web version (web apps shut down in 2018; <a href="https://support.microsoft.com/en-us/access/access-services-in-sharepoint-roadmap" rel="noopener" target="_blank">Microsoft</a>)</td><td class="col-tabila">Forms, reports and their code open from a link on Windows, Mac or tablets</td></tr>
+          <tr><td>Microsoft has stated VBA will remain but won't evolve (<a href="https://nolongerset.com/will-officescripts-replace-vba/" rel="noopener" target="_blank">No Longer Set</a>)</td><td class="col-tabila">Modern VBA syntax (<code>Sub New</code>, <code>Try … Catch</code>, <code>$"…"</code>, inline functions) plus Python &amp; JS per event</td></tr>
+          <tr><td>Rebuilding for the web usually means a framework, API, database host and new language</td><td class="col-tabila">One tool: draw the form, write the event, share the link</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 </section>
 
+<!-- ============ MODERN VBA ============ -->
 <section class="feature" id="modern" aria-labelledby="modern-title">
   <div class="wrap feature-grid">
     <div class="feature-text">
+      <p class="kicker">Classic + Modern syntax</p>
       <h2 id="modern-title">VBA, moved on</h2>
-      <p>The VBA you have runs as it is. New code can use the additions that twinBASIC and VB.NET made familiar, so it's shorter and easier to read.</p>
+      <p>Your existing VBA runs as it is. New code can use the clean additions familiar from twinBASIC and VB.NET so modules stay shorter and easier to read.</p>
       <ul class="ticks">
-        <li>Class constructors: <code>Sub New</code> in a class, then <code>Set c = New Customer("Abbey Mill", 250)</code></li>
-        <li><code>AndAlso</code>, <code>OrElse</code>, <code>IsNot</code> and <code>If(test, a, b)</code></li>
-        <li><code>Continue For</code>, <code>Continue Do</code>, <code>Exit While</code> and <code>Return value</code></li>
-        <li><code>Dim n As Long = 5</code> and <code>For i As Long = 1 To 10</code></li>
-        <li><code>n += 1</code> and the other compound operators, with <code>&lt;&lt;</code> and <code>&gt;&gt;</code></li>
-        <li><code>Try … Catch … Finally</code>, beside <code>On Error</code></li>
-        <li>Values written into a string: <code>$"Total: {n:Currency}"</code></li>
-        <li>Inline functions: <code>SortArray names, Function(a, b) Len(a) - Len(b)</code>, and delegates with <code>AddressOf</code></li>
-        <li><code>For Each</code> over a class of your own, and default members, as in Access</li>
+        <li>Class constructors: <code>Sub New</code>, then <code>Set c = New Customer("Abbey Mill", 250)</code></li>
+        <li>Short-circuiting &amp; inline checks: <code>AndAlso</code>, <code>OrElse</code>, <code>IsNot</code> and <code>If(test, a, b)</code></li>
+        <li>Cleaner flow: <code>Continue For</code>, <code>Continue Do</code>, <code>Exit While</code> and <code>Return value</code></li>
+        <li>Inline declarations &amp; operators: <code>Dim n As Long = 5</code>, <code>For i As Long = 1 To 10</code>, <code>n += 1</code></li>
+        <li><code>Try … Catch … Finally</code> beside <code>On Error</code>, and interpolated strings: <code>$"Total: {n:Currency}"</code></li>
+        <li>Inline lambdas (<code>SortArray names, Function(a, b) Len(a) - Len(b)</code>), <code>AddressOf</code>, <code>For Each</code> over your own class, and default members</li>
       </ul>
-      <p class="feature-note">Code that uses the additions won't run in Access. The Immediate window notes the first use of each, and Options turns the notes off.</p>
+      <p class="feature-note">Code using modern additions won't run back in Microsoft Access; the Immediate window flags the first use of each (can be turned off in Options).</p>
     </div>
     <figure class="shot" data-views>
       <div class="viewbar" role="tablist" aria-label="Modern VBA">
-        <button role="tab" type="button" aria-selected="true" data-img="vba-additions" data-alt="VBA using a class constructor, SortArray with an inline function, Try, Catch and Finally, and values written into strings with $&quot;…&quot;">The additions</button>
-        <button role="tab" type="button" aria-selected="false" data-img="vba-constructor" data-alt="A class module with Sub New taking a name and a credit limit, and a function using Return and AndAlso">A constructor</button>
+        <button role="tab" type="button" aria-selected="true" data-img="vba-additions" data-alt="VBA using a class constructor, SortArray with an inline function, Try, Catch and Finally, and interpolated strings">The additions</button>
+        <button role="tab" type="button" aria-selected="false" data-img="vba-constructor" data-alt="A class module with Sub New constructor and Return">A constructor</button>
       </div>
       <div class="frame" role="tabpanel">
-        <img src="/img/vba-additions.webp" srcset="/img/vba-additions.webp 1136w, /img/vba-additions@2x.webp 2272w" sizes="(min-width: 1100px) 760px, 94vw" width="1136" height="682" loading="lazy" alt="VBA using a class constructor, SortArray with an inline function, Try, Catch and Finally, and values written into strings with $&quot;…&quot;">
+        <img src="/img/vba-additions.webp" srcset="/img/vba-additions.webp 1136w, /img/vba-additions@2x.webp 2272w" sizes="(min-width: 1020px) 660px, 94vw" width="1136" height="682" loading="lazy" alt="VBA using a class constructor, SortArray with an inline function, Try, Catch and Finally, and interpolated strings">
       </div>
     </figure>
   </div>
 </section>
 
-<section class="feature feature-alt" id="python" aria-labelledby="pyjs-title">
-  <div class="wrap feature-grid">
-    <div class="feature-text">
-      <h2 id="pyjs-title">Or write the event in Python or JavaScript</h2>
-      <p>VBA isn't the only choice. Press … beside an event and Choose Builder offers Code Builder in VBA, Python or JavaScript, with your default picked. Each event runs one procedure, and one form can mix all three.</p>
-      <ul class="ticks">
-        <li><code>def cmdSave_Click(form):</code> or <code>export function cmdSave_Click(form)</code>, written for you</li>
-        <li>Arguments come as <code>event</code>: <code>event.Cancel = True</code> cancels a Before Update, <code>event.KeyCode = 0</code> swallows a key</li>
-        <li>Python and JavaScript call the app as they run: message boxes, <code>DoCmd</code>, recordsets, <code>DLookup</code>, and the form's VBA procedures</li>
-        <li>VBA calls them back: <code>Forms!Orders.WithVat(19.99)</code> runs a function in the form's Python module</li>
-        <li>TempVars pass values between VBA, Python, JavaScript, macros and queries</li>
-        <li>Python libraries in References: pandas, NumPy, Matplotlib, SciPy, scikit-learn and Pillow; JavaScript ones for statistics, dates, fuzzy matching and more</li>
-      </ul>
-      <p class="more"><a href="/python/">Python and JavaScript: what they can do, and their limits</a></p>
-    </div>
-    <figure class="shot" data-views>
-      <div class="viewbar" role="tablist" aria-label="Python and JavaScript">
-        <button role="tab" type="button" aria-selected="true" data-img="choose-builder" data-alt="Choose Builder over the form designer, offering Macro Builder, Expression Builder, and Code Builder in VBA, Python or JavaScript for a text box's After Update">Choose Builder</button>
-        <button role="tab" type="button" aria-selected="false" data-img="event-python" data-alt="A form's Python module behind the Restock form: a Load, a Before Update that cancels with event.Cancel, and a button's Click that shows a message box and reads a total with DSum as it runs. The Project panel lists the form's VBA, Python and JavaScript modules together">Python</button>
-        <button role="tab" type="button" aria-selected="false" data-img="event-js" data-alt="The form's JavaScript module: a button's Click that awaits DLookup to show the product's supplier, and a Key Down that swallows F2 with event.KeyCode">JavaScript</button>
-        <button role="tab" type="button" aria-selected="false" data-img="event-msgbox" data-alt="A message box asking whether to reorder a product, shown by the Reorder button's Click event, which is written in Python">Running</button>
-      </div>
-      <div class="frame" role="tabpanel">
-        <img src="/img/choose-builder.webp" srcset="/img/choose-builder.webp 1136w, /img/choose-builder@2x.webp 2272w" sizes="(min-width: 1100px) 760px, 94vw" width="1136" height="682" loading="lazy" alt="Choose Builder over the form designer, offering Macro Builder, Expression Builder, and Code Builder in VBA, Python or JavaScript for a text box's After Update">
-      </div>
-    </figure>
-  </div>
-</section>
-
-<!-- ============ The code video ============ -->
+<!-- ============ CODE TOUR VIDEO ============ -->
 <section class="tour" id="code-video" hidden data-stream-id="f3dac47b-11b0-404e-a191-9e936b59fb35" data-stream-title="VBA, Python and JavaScript in Tabila" aria-labelledby="code-video-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="code-video-title">Watch it: VBA, Python and JavaScript</h2>
-      <p>A minute and a half, with narration and captions: modern VBA, the libraries in References, a Python module called from VBA, an event written in Python and one in JavaScript, a Matplotlib chart on a form, and JavaScript.</p>
+    <div class="section-header">
+      <p class="kicker">Code walkthrough</p>
+      <h2 id="code-video-title">Watch: VBA, Python and JavaScript together</h2>
+      <p>Ninety seconds with narration and captions: modern VBA, libraries in References, a Python module called from VBA, events written in Python and JavaScript, and a Matplotlib chart drawn on a form.</p>
     </div>
     <div class="tour-frame"></div>
   </div>
 </section>
 
-<section class="feature" id="forms" aria-labelledby="vbforms-title">
-  <div class="wrap feature-grid">
-    <div class="feature-text">
-      <h2 id="vbforms-title">Forms, controls and events</h2>
-      <p>Design view works the way you expect: a grid, a toolbox, a property sheet and a field list. Every control has events, and the code behind them is a module of the form.</p>
-      <ul class="ticks">
-        <li>Text boxes, combo boxes, list boxes, check boxes, option groups, buttons, tabs, subforms and images</li>
-        <li>Tree View, List View, Image List, Progress Bar, Slider and UpDown, built in, working the way the Windows Common Controls do</li>
-        <li>Chart controls, a Spreadsheet control and a Web Browser control</li>
-        <li>Form and control events: Load, Current, BeforeUpdate, AfterUpdate, Click, Change, Timer and the rest</li>
-        <li><code>Me</code>, <code>Forms!</code>, <code>Screen.ActiveForm</code>, <code>OpenArgs</code> and <code>TempVars</code></li>
-      </ul>
-      <p class="more"><a href="/features/#forms">More about forms</a></p>
-    </div>
-    <figure class="shot" data-views>
-      <div class="viewbar" role="tablist" aria-label="Form screens">
-        <button role="tab" type="button" aria-selected="true" data-img="form-design" data-alt="Form Design view with the controls on the command bar, the field list and the property sheet">Design view</button>
-        <button role="tab" type="button" aria-selected="false" data-img="form-code" data-alt="The module behind a form: a Click event that builds a filter and applies it to a subform">Its code</button>
-        <button role="tab" type="button" aria-selected="false" data-img="treeview-listview" data-alt="A form with a Tree View of categories and their products, filled by VBA, and the chosen product's details beside it">Tree View</button>
-        <button role="tab" type="button" aria-selected="false" data-img="form-view" data-alt="A single form for one order, with its order lines in a subform and the order's total worked out underneath">Running</button>
-      </div>
-      <div class="frame" role="tabpanel">
-        <img src="/img/form-design.webp" srcset="/img/form-design.webp 1136w, /img/form-design@2x.webp 2272w" sizes="(min-width: 1100px) 760px, 94vw" width="1136" height="682" loading="lazy" alt="Form Design view with the controls on the command bar, the field list and the property sheet">
-      </div>
-    </figure>
-  </div>
-</section>
-
+<!-- ============ CODE ENVIRONMENT & CAPABILITIES ============ -->
 <section class="feature feature-alt" id="code" aria-labelledby="code-title">
   <div class="wrap feature-grid">
     <div class="feature-text">
-      <h2 id="code-title">No code, macros, or VBA</h2>
-      <p>Forms, queries and worksheets need no code at all. Add a macro when a button should do something. Write VBA when you need more, in an editor with IntelliSense as you type, and breakpoints, stepping, Locals, Watches and the Immediate window.</p>
+      <p class="kicker">Built for real apps</p>
+      <h2 id="code-title">Debugger, stored procedures, email &amp; web calls</h2>
+      <p>From macros you convert to code with one click, to server-side transactions and external APIs — everything lives in the same code window.</p>
       <ul class="ticks">
-        <li>Excel's <code>Workbook</code>, <code>Worksheet</code> and <code>Range</code> on a Spreadsheet control, and worksheet change events</li>
-        <li>Form and control events, <code>Me</code>, <code>DoCmd</code>, <code>MsgBox</code> and <code>InputBox</code></li>
-        <li><code>DLookup</code>, <code>DCount</code> and DAO recordsets: <code>Edit</code>, <code>AddNew</code>, <code>Update</code>, <code>FindFirst</code></li>
-        <li>More of <code>DoCmd</code>: <code>FindRecord</code>, <code>SearchForRecord</code>, <code>SetFilter</code>, and <code>OutputTo</code> and <code>TransferSpreadsheet</code> to export as a download, including PDF; and the <code>Screen</code> and <code>Application</code> objects</li>
-          <li>Compile errors as VBA shows them: “Compile error: Expected: Then or GoTo”</li>
-        <li>Stored procedures, written in VBA: a server module runs on the server as one transaction, so a job on thousands of records is one call, and all of it happens or none of it</li>
-        <li>Transactions from code: <code>BeginTrans</code>, <code>CommitTrans</code> and <code>Rollback</code></li>
-        <li><code>DoCmd.SendObject</code> sends email, with a report or a table attached as PDF, Excel, HTML or text, through your own Brevo account</li>
-        <li><code>MSXML2.XMLHTTP</code> and <code>WinHttp</code> call web services, sent through the server, with API keys kept there and named as <code>{key:Weather}</code></li>
-        <li>Macros too: Macro Design with If blocks and submacros, AutoExec, macros behind events, and <code>DoCmd.RunMacro</code>. Convert to VBA turns a macro into code</li>
-        <li>Wizards that write VBA you can read: the Command Button, Combo Box and Tree View wizards put a short event procedure behind the control</li>
-        <li>Explain Error and Fix Error: AI says what went wrong and offers a fix you can apply. The <a href="/#vibe">assistant</a> writes event code too, shown as a diff you Apply or Cancel</li>
-        <li>References for JavaScript and Python libraries: statistics, UK bank holidays, coordinates, pandas, NumPy, Matplotlib and more</li>
+        <li>Form, report &amp; worksheet events: <code>Me</code>, <code>DoCmd</code>, <code>MsgBox</code>, <code>InputBox</code>, <code>DLookup</code>, DAO recordsets and <code>Workbook</code>/<code>Worksheet</code>/<code>Range</code>/<code>ListObject</code></li>
+        <li>Transactions (<code>BeginTrans</code>, <code>CommitTrans</code>, <code>Rollback</code>) and VBA <strong>server modules</strong> that run on the server as one fast transaction</li>
+        <li><code>DoCmd.SendObject</code> sends email with PDF, Excel, HTML or text attachments through your own Brevo account (no Outlook needed)</li>
+        <li><code>MSXML2.XMLHTTP</code> and <code>WinHttp</code> call web APIs via the server, keeping API keys safe on the server as <code>{key:Weather}</code></li>
+        <li><code>DoCmd.OutputTo</code> and <code>TransferSpreadsheet</code> download PDFs and Excel files directly in the browser</li>
+        <li>Macro Design with If/Else, submacros, <code>AutoExec</code>, and one-click Convert to VBA; Explain Error and Fix Error built into the code window</li>
       </ul>
     </div>
     <figure class="shot" data-views>
       <div class="viewbar" role="tablist" aria-label="Code screens">
-        <button role="tab" type="button" aria-selected="true" data-img="debugger" data-alt="Code paused at a breakpoint in a loop, with the current line highlighted and Locals listing a recordset and a string">Debugger</button>
-        <button role="tab" type="button" aria-selected="false" data-img="spreadsheet-code" data-alt="The module behind a workbook form: a Click event that reads the records as a ListObject and loops through its rows">Worksheet code</button>
-        <button role="tab" type="button" aria-selected="false" data-img="intellisense" data-alt="IntelliSense listing a recordset's members after typing rs.">IntelliSense</button>
-        <button role="tab" type="button" aria-selected="false" data-img="form-code" data-alt="The module behind a form: a Click event that builds a filter and applies it to a subform">Form module</button>
-        <button role="tab" type="button" aria-selected="false" data-img="server-module" data-alt="A server module: a VBA function that runs on the server as one transaction, called from the Immediate window">Stored procedure</button>
-        <button role="tab" type="button" aria-selected="false" data-img="macro-design" data-alt="Macro Design: a comment, an If block that opens a report and sets a TempVar, and an Else with a MessageBox">Macro</button>
+        <button role="tab" type="button" aria-selected="true" data-img="debugger" data-alt="VBA paused at a breakpoint with Locals listing a recordset and a string">Debugger</button>
+        <button role="tab" type="button" aria-selected="false" data-img="spreadsheet-code" data-alt="VBA behind a Spreadsheet control looping through ListObject rows">Worksheet VBA</button>
+        <button role="tab" type="button" aria-selected="false" data-img="intellisense" data-alt="IntelliSense listing recordset members">IntelliSense</button>
+        <button role="tab" type="button" aria-selected="false" data-img="server-module" data-alt="A server module VBA stored procedure running in one transaction">Stored procedure</button>
+        <button role="tab" type="button" aria-selected="false" data-img="macro-design" data-alt="Macro Design with If/Else block and MessageBox">Macro</button>
+        <button role="tab" type="button" aria-selected="false" data-img="form-code" data-alt="Form module Click event building a subform filter">Form module</button>
       </div>
       <div class="frame" role="tabpanel">
-        <img src="/img/debugger.webp" srcset="/img/debugger.webp 1136w, /img/debugger@2x.webp 2272w" sizes="(min-width: 1100px) 760px, 94vw" width="1136" height="682" loading="lazy" alt="Code paused at a breakpoint in a loop, with the current line highlighted and Locals listing a recordset and a string">
+        <img src="/img/debugger.webp" srcset="/img/debugger.webp 1136w, /img/debugger@2x.webp 2272w" sizes="(min-width: 1020px) 660px, 94vw" width="1136" height="682" loading="lazy" alt="VBA paused at a breakpoint with Locals listing a recordset and a string">
       </div>
     </figure>
   </div>
 </section>
 
+<!-- ============ WHAT'S DIFFERENT IN A BROWSER ============ -->
 <section class="web" id="different" aria-labelledby="different-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="different-title">What's different in a browser</h2>
-      <p>It's VBA, but it isn't Windows. These are the things to know before you bring code across.</p>
+    <div class="section-header">
+      <p class="kicker">Browser sandbox honesty</p>
+      <h2 id="different-title">What's different in a web browser</h2>
+      <p>It's real VBA, running safely inside a browser — not Windows. Know these four boundaries before bringing desktop code across.</p>
     </div>
     <dl class="extras extras-wide">
-      <div><dt>No Windows API</dt><dd><code>Declare</code> statements and <code>CreateObject</code> for desktop applications such as Outlook have nothing to call in a browser. <code>Dictionary</code>, <code>RegExp</code> and the web request objects are built in, and <code>SendObject</code> sends email without Outlook.</dd></div>
-      <div><dt>Files are the browser's</dt><dd>Code can't read or write the disk directly. Imports and exports go through the browser's file picker and downloads.</dd></div>
-      <div><dt>Not Excel's whole object model</dt><dd>Workbook, Worksheet, Range and ListObject are there for the Spreadsheet control. Charts, shapes and other Office applications are not.</dd></div>
-      <div><dt>Python and JavaScript where you'd use a DLL</dt><dd>Where desktop code would call a DLL, write a Python or JavaScript module and call its functions from VBA. They run in a sandbox, with no access to the network or your files.</dd></div>
+      <div><dt>No Windows API or desktop Office COM</dt><dd><code>Declare</code> for Windows DLLs and <code>CreateObject</code> for desktop apps like Outlook have nothing to call in a browser. <code>Dictionary</code>, <code>RegExp</code>, <code>XMLHTTP</code> and <code>SendObject</code> are built in.</dd></div>
+      <div><dt>Browser file picker &amp; downloads</dt><dd>Code can't read or write arbitrary paths on a user's hard drive. Imports and exports run cleanly through browser pickers and downloads.</dd></div>
+      <div><dt>Focused Excel object model</dt><dd><code>Workbook</code>, <code>Worksheet</code>, <code>Range</code> and <code>ListObject</code> work against the Spreadsheet control; Excel shapes, embedded charts and other Office apps are not part of it.</dd></div>
+      <div><dt>Python &amp; JavaScript in place of DLLs</dt><dd>Where desktop VBA called a Windows DLL, write a sandboxed Python or JavaScript module and call its functions straight from VBA.</dd></div>
     </dl>
-    <p class="web-more"><a href="/guides/programmers-guide/">The Programmer's Guide</a> lists what's supported, statement by statement, and <a href="/guides/access-differences/">Differences from Access</a> lists what isn't.</p>
+    <p class="web-more">Read the <a href="/guides/programmers-guide/">Programmer's Guide</a> for statement-by-statement coverage, or copy tested snippets from <a href="/guides/code-by-example/">Code by Example</a>.</p>
   </div>
 </section>
 
@@ -245,7 +278,7 @@
   <div class="wrap cta-inner">
     <div>
       <h2>Write your first event in the browser</h2>
-      <p>In the demo, with no sign-up. The sample database comes with working code to step through.</p>
+      <p>Open the Fieldfare Traders sample in the demo — with working VBA, Python and JavaScript ready to inspect and step through.</p>
     </div>
     <p class="hero-actions">
       <a class="btn btn-primary" href="https://demo.webaccessbuilder.com" data-demo-link data-hit="demo" target="_blank" rel="noopener">Try the demo, no sign-up</a>
@@ -257,10 +290,52 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap footer-grid">
-    <p class="wordmark wordmark-small"><img src="/img/brand/logo-white.svg" alt="Tabila" width="103" height="24"></p>
-    <p>© 2026 Simon Wilson. Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Tabila is an independent product and isn't affiliated with or endorsed by Microsoft.</p>
-    <p class="footer-links"><a href="/access/">From Access</a> <a href="/excel/">From Excel</a> <a href="/features/">Designer</a> <a href="/vba/">Visual Basic</a> <a href="/python/">Python and JavaScript</a> <a href="/compare/">Compare</a> <a href="/pricing/">Pricing</a> <a href="/screenshots/">Screenshots</a> <a href="/guides/">Guides</a> <a href="/features/#suggest">Suggest a feature</a> <a href="/pricing/#contact">Contact</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></p>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="wordmark wordmark-small" href="/"><img src="/img/brand/logo-white.svg" alt="Tabila" width="112" height="26"></a>
+        <p>Database, forms, reports, worksheets and code — on your desktop or in a web browser.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Use cases</h4>
+          <ul>
+            <li><a href="/access/">Access to Web</a></li>
+            <li><a href="/excel/">Excel &amp; Web VBA</a></li>
+            <li><a href="/features/">All-in-One RAD</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="/vba/">Code (VBA, Python &amp; JS)</a></li>
+            <li><a href="/python/">Python &amp; JavaScript</a></li>
+            <li><a href="/screenshots/">Screenshots</a></li>
+            <li><a href="/compare/">Compare</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/guides/">All Guides</a></li>
+            <li><a href="/guides/user-guide/">User Guide</a></li>
+            <li><a href="/guides/programmers-guide/">Programmer's Guide</a></li>
+            <li><a href="/guides/code-by-example/">Code by Example</a></li>
+            <li><a href="/guides/access-differences/">Compared with Access</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>© 2026 Simon Wilson. Microsoft, Access, Excel and Visual Basic are trademarks of Microsoft Corporation. Tabila is an independent product and isn't affiliated with or endorsed by Microsoft.</p>
+      <div class="footer-legal-links">
+        <a href="/features/#suggest">Suggest a feature</a>
+        <a href="/pricing/#contact">Contact</a>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+      </div>
+    </div>
   </div>
 </footer>
 

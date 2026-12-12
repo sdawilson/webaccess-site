@@ -6,5 +6,5 @@
   const set = (open) => { bar.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', String(open)); };
   btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
   bar.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bar.classList.contains('menu-open')) { set(false); btn.focus(); } });
-  window.matchMedia('(min-width: 1111px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+  window.matchMedia('(min-width: 1121px)').addEventListener('change', (e) => { if (e.matches) set(false); });
 })();
