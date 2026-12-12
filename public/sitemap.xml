@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://webaccessbuilder.com/</loc></url>
-  <url><loc>https://webaccessbuilder.com/features/</loc></url>
-  <url><loc>https://webaccessbuilder.com/vba/</loc></url>
-  <url><loc>https://webaccessbuilder.com/pricing/</loc></url>
-  <url><loc>https://webaccessbuilder.com/compare/</loc></url>
-  <url><loc>https://webaccessbuilder.com/excel/</loc></url>
-  <url><loc>https://webaccessbuilder.com/access/</loc></url>
-  <url><loc>https://webaccessbuilder.com/screenshots/</loc></url>
-  <url><loc>https://webaccessbuilder.com/guides/</loc></url>
-  <url><loc>https://webaccessbuilder.com/guides/user-guide/</loc></url>
-  <url><loc>https://webaccessbuilder.com/guides/programmers-guide/</loc></url>
-  <url><loc>https://webaccessbuilder.com/guides/code-by-example/</loc></url>
-  <url><loc>https://webaccessbuilder.com/guides/access-differences/</loc></url>
-  <url><loc>https://webaccessbuilder.com/terms/</loc></url>
-  <url><loc>https://webaccessbuilder.com/privacy/</loc></url>
-  <url><loc>https://webaccessbuilder.com/python/</loc></url>
+  <url><loc>https://webaccessbuilder.com/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://webaccessbuilder.com/access/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://webaccessbuilder.com/excel/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://webaccessbuilder.com/features/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://webaccessbuilder.com/vba/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://webaccessbuilder.com/python/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webaccessbuilder.com/compare/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webaccessbuilder.com/pricing/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webaccessbuilder.com/screenshots/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://webaccessbuilder.com/guides/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://webaccessbuilder.com/guides/user-guide/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webaccessbuilder.com/guides/programmers-guide/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webaccessbuilder.com/guides/code-by-example/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webaccessbuilder.com/guides/access-differences/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://webaccessbuilder.com/terms/</loc><lastmod>2026-12-12</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://webaccessbuilder.com/privacy/</loc><lastmod>2026-12-12</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>
