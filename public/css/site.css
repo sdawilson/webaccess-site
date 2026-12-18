@@ -717,6 +717,10 @@ p:last-child { margin-bottom: 0; }
 .plan .ticks { margin-top: 0; padding-top: 16px; border-top: 1px solid var(--rule); }
 .plan-cta { margin: auto 0 0; padding-top: 22px; }
 .plan-cta .btn { width: 100%; }
+.plan-cta .btn + .btn, .dl-foot .btn + .btn { margin-top: 8px; }
+.dl-note { margin: 10px 0 0; font-size: 0.82rem; line-height: 1.5; color: var(--muted); }
+.dl-foot .dl-note { color: #94a3b8; }
+.dl-foot .dl-note a { color: var(--bright-soft); }
 .plan-note { margin: 18px 0 0; color: var(--ink-2); font-size: 0.95rem; max-width: 78ch; }
 
 /* ---------- Compare Page ---------- */

@@ -240,7 +240,7 @@ async function saveFeature(request: Request): Promise<Response> {
 // known crawlers that do are left out. No cookie, no address and nothing about the visitor
 // is kept. Two hits in the same instant can lose one: these are counts to steer by, not accounts.
 
-const HIT_EVENTS = ["view", "demo", "signup"];
+const HIT_EVENTS = ["view", "demo", "signup", "download"];
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|monitor|curl|wget|python|playwright|puppeteer/i;
 const STATS_PREFIX = "stats";
 
