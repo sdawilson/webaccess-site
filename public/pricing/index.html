@@ -92,7 +92,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2 id="plans-title">Try it free. Pay once to use it.</h2>
-      <p>Try every design tool in the demo, in your browser, with no sign-up. To build for real, buy Desktop or Server once: both are coming soon. There's no subscription, and the people who use what you build don't pay.</p>
+      <p>Try every design tool in the demo, in your browser, with no sign-up. To build on your own computer, download the free edition of Desktop now; a Desktop licence, coming soon, lifts its limits. Tabila for the web is coming soon. There's no subscription, and the people who use what you build don't pay.</p>
     </div>
     <div class="plan-grid">
       <article class="plan">
@@ -108,8 +108,8 @@
         </ul>
         <p class="plan-cta"><a class="btn btn-primary" href="https://demo.webaccessbuilder.com" data-demo-link data-hit="demo" target="_blank" rel="noopener">Try the demo</a></p>
       </article>
-      <article class="plan plan-main">
-        <h3>Desktop <span class="pill pill-soon">Coming soon</span></h3>
+      <article class="plan plan-main" id="desktop">
+        <h3>Desktop <span class="pill pill-soon">Free edition now</span></h3>
         <p class="plan-price">£99 <span>once</span></p>
         <p class="plan-per">For each Admin. Not a subscription</p>
         <ul class="ticks">
@@ -120,10 +120,15 @@
 <li>Linked tables on SQL Server, PostgreSQL and MySQL</li>
           <li>No limit on records</li>
         </ul>
-        <p class="plan-cta"><a class="btn btn-ghost" href="/pricing/?notify=desktop#contact">Tell me when it's ready</a></p>
+        <p class="plan-cta">
+          <a class="btn btn-primary" href="https://downloads.webaccessbuilder.com/desktop/Tabila-Setup-1.2.0.exe" data-hit="download">Download for Windows</a>
+          <a class="btn btn-ghost" href="https://downloads.webaccessbuilder.com/desktop/Tabila-1.2.0-x86_64.AppImage" data-hit="download">Download for Linux</a>
+        </p>
+        <p class="dl-note">Free edition, version 1.2.0: one database of your own beside the sample, up to 5,000 records and 10 MB, on that computer only: no sharing and no linked tables. A licence, coming soon, lifts the limits without reinstalling: <a href="/pricing/?notify=desktop#contact">tell me when it's on sale</a>.</p>
+        <p class="dl-note">Linux: an AppImage for Intel and AMD; make it executable, then run it. <a href="https://downloads.webaccessbuilder.com/desktop/Tabila-1.2.0-arm64.AppImage" data-hit="download">ARM build</a> (a Raspberry Pi 4 or 5, 64-bit).</p>
       </article>
       <article class="plan">
-        <h3>Server <span class="pill pill-soon">Coming soon</span></h3>
+        <h3>Tabila for the web <span class="pill pill-soon">Coming soon</span></h3>
         <p class="plan-price">£495 <span>once</span></p>
         <p class="plan-per">For each Admin. Not a subscription</p>
         <ul class="ticks">
@@ -138,7 +143,7 @@
     </div>
     <p class="plan-note"><strong>Runtimes are free.</strong> You pay once for each Admin, the people who design. The people who use what you build, on the desktop or on the web, need no licence, however many they are.</p>
     <p class="plan-note"><strong>A worked example.</strong> Two designers and 25 colleagues who use the app: £198 with Desktop, or £990 with Server. The 25 colleagues add nothing. With Server, hosting is billed separately by bunny.net.</p>
-    <p class="plan-note">Desktop is for Windows first. <a href="#compare">Compare the three</a>.</p>
+    <p class="plan-note">Desktop is for Windows and Linux; a Mac version comes later. <a href="#compare">Compare the three</a>.</p>
   </div>
 </section>
 
@@ -151,12 +156,12 @@
     <div class="datasheet-scroll" tabindex="0" role="region" aria-label="The demo, Desktop and Server compared">
       <table class="datasheet">
         <thead>
-          <tr><th class="sel" aria-hidden="true"></th><th scope="col">&nbsp;</th><th scope="col">Demo</th><th scope="col">Desktop</th><th scope="col">Server</th></tr>
+          <tr><th class="sel" aria-hidden="true"></th><th scope="col">&nbsp;</th><th scope="col">Demo</th><th scope="col">Desktop</th><th scope="col">Tabila for the web</th></tr>
         </thead>
         <tbody>
           <tr><td class="sel" aria-hidden="true"></td><th scope="row">Price</th><td>£0</td><td>£99 once, for each Admin</td><td>£495 once, for each Admin</td></tr>
-          <tr><td class="sel" aria-hidden="true"></td><th scope="row">Available</th><td>Now</td><td>Coming soon</td><td>Coming soon</td></tr>
-          <tr><td class="sel" aria-hidden="true"></td><th scope="row">Where it runs</th><td>In your browser</td><td>On your own computer (Windows first)</td><td>On your own server, in your bunny.net account</td></tr>
+          <tr><td class="sel" aria-hidden="true"></td><th scope="row">Available</th><td>Now</td><td>Free edition now; licences coming soon</td><td>Coming soon</td></tr>
+          <tr><td class="sel" aria-hidden="true"></td><th scope="row">Where it runs</th><td>In your browser</td><td>On your own computer (Windows or Linux)</td><td>On your own server, in your bunny.net account</td></tr>
           <tr><td class="sel" aria-hidden="true"></td><th scope="row">Where your data is kept</th><td>Nowhere: it's cleared when you finish</td><td>On your computer</td><td>In your own account</td></tr>
           <tr><td class="sel" aria-hidden="true"></td><th scope="row">Worksheets, tables, queries, forms, reports and PivotTables</th><td><span class="yn yes"><span class="visually-hidden">Yes</span></span></td><td><span class="yn yes"><span class="visually-hidden">Yes</span></span></td><td><span class="yn yes"><span class="visually-hidden">Yes</span></span></td></tr>
           <tr><td class="sel" aria-hidden="true"></td><th scope="row">Macros, VBA, Python and JavaScript</th><td><span class="yn yes"><span class="visually-hidden">Yes</span></span></td><td><span class="yn yes"><span class="visually-hidden">Yes</span></span></td><td><span class="yn yes"><span class="visually-hidden">Yes</span></span></td></tr>
@@ -222,7 +227,7 @@
       <div class="accform-detail">
         <fieldset class="accform-choice">
           <legend>What would you like?</legend>
-          <label><input type="radio" name="intent" value="desktop"> Tell me when Desktop is ready</label>
+          <label><input type="radio" name="intent" value="desktop"> Tell me when Desktop licences are on sale</label>
           <label><input type="radio" name="intent" value="server"> Tell me when Server is ready</label>
           <label><input type="radio" name="intent" value="both"> Tell me when both are ready</label>
           <label><input type="radio" name="intent" value="question" checked> Ask a question</label>
