@@ -75,16 +75,24 @@ async function load(kind) {
 }
 
 // ---------- visits ----------
+const FILE_NAMES = { windows: 'Windows', linux: 'Linux', arm64: 'Linux ARM' };
+const filesText = (files) => Object.entries(files).filter(([, n]) => n > 0).map(([f, n]) => `${FILE_NAMES[f] || f} ${n}`).join(', ');
+
 async function loadVisits() {
   const rows = $('visits-rows');
   try {
     const { days } = await api('stats', { days: 30 });
     const sum = (k, n) => days.slice(0, n).reduce((t, d) => t + (d[k] || 0), 0);
-    $('visits-totals').textContent = `Last 7 days: ${sum('view', 7)} page views, ${sum('demo', 7)} demo clicks, ${sum('signup', 7)} Start free clicks. Last 30 days: ${sum('view', 30)}, ${sum('demo', 30)} and ${sum('signup', 30)}.`;
+    $('visits-totals').textContent = `Last 7 days: ${sum('view', 7)} page views, ${sum('demo', 7)} demo clicks, ${sum('download', 7)} downloads. Last 30 days: ${sum('view', 30)}, ${sum('demo', 30)} and ${sum('download', 30)}.`;
+    const fileTotals = {};
+    for (const d of days) for (const [f, n] of Object.entries(d.files || {})) fileTotals[f] = (fileTotals[f] || 0) + (Number(n) || 0);
+    $('visits-files').textContent = `Downloads in the last 30 days by file: ${filesText(fileTotals) || 'none yet'}.`;
     rows.replaceChildren(...days.slice(0, 14).map((d) => {
       const tr = document.createElement('tr');
       const pages = Object.entries(d.pages || {}).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([p, n]) => `${p} ${n}`).join(', ');
-      for (const v of [new Date(`${d.day}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }), d.view, d.demo, d.signup, pages]) {
+      const files = filesText(d.files || {});
+      const downloads = `${d.download || 0}${files ? ` (${files})` : ''}`;
+      for (const v of [new Date(`${d.day}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }), d.view, d.demo, downloads, pages]) {
         const td = document.createElement('td'); td.textContent = String(v); tr.append(td);
       }
       return tr;

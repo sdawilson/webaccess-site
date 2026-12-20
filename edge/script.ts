@@ -235,12 +235,14 @@ async function saveFeature(request: Request): Promise<Response> {
 // ---------- counting visits ----------
 //
 // POST /api/hit { event, path } from site.js adds one to a count in stats/YYYY-MM-DD.json:
-// { "view": { "/": 12, "/excel/": 3 }, "demo": { "/": 4 }, "signup": { "/": 2 } }.
+// { "view": { "/": 12, "/excel/": 3 }, "demo": { "/": 4 }, "download": { "/pricing/": 2 }, "files": { "windows": 1, "linux": 1 } }.
+// A download click may also say which file (windows, linux, arm64); that goes under "files".
 // It is sent by the page's script, so crawlers that don't run scripts aren't counted, and
 // known crawlers that do are left out. No cookie, no address and nothing about the visitor
 // is kept. Two hits in the same instant can lose one: these are counts to steer by, not accounts.
 
 const HIT_EVENTS = ["view", "demo", "signup", "download"];
+const DOWNLOAD_FILES = ["windows", "linux", "arm64"];
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|monitor|curl|wget|python|playwright|puppeteer/i;
 const STATS_PREFIX = "stats";
 
@@ -262,6 +264,11 @@ async function saveHit(request: Request): Promise<Response> {
   const forEvent = (stats[event] = stats[event] || {});
   if (!(path in forEvent) && Object.keys(forEvent).length >= 200) return json(200, { ok: true });   // made-up paths can't grow the file
   forEvent[path] = (forEvent[path] || 0) + 1;
+  const file = clean(raw.file, 20);
+  if (event === "download" && DOWNLOAD_FILES.includes(file)) {
+    const files = (stats.files = stats.files || {});
+    files[file] = (files[file] || 0) + 1;
+  }
   await fetch(storageUrl(`${STATS_PREFIX}/${day}.json`), {
     method: "PUT",
     headers: { AccessKey: STORAGE_KEY, "Content-Type": "application/json" },
@@ -270,13 +277,14 @@ async function saveHit(request: Request): Promise<Response> {
   return json(200, { ok: true });
 }
 
-// The last `days` days' counts, newest first: [{ day, view, demo, signup, pages: { path: views } }]
+// The last `days` days' counts, newest first:
+// [{ day, view, demo, signup, download, files: { windows: n, ... }, pages: { path: views } }]
 async function listStats(days: number): Promise<Record<string, unknown>[]> {
   const names: string[] = [];
   for (let i = 0; i < days; i++) names.push(new Date(Date.now() - i * 86_400_000).toISOString().slice(0, 10));
   const all = await mapLimit(names, 8, readStats);
   const sum = (o: Record<string, number> | undefined) => Object.values(o || {}).reduce((a, b) => a + (Number(b) || 0), 0);
-  return names.map((day, i) => ({ day, view: sum(all[i].view), demo: sum(all[i].demo), signup: sum(all[i].signup), pages: all[i].view || {} }));
+  return names.map((day, i) => ({ day, view: sum(all[i].view), demo: sum(all[i].demo), signup: sum(all[i].signup), download: sum(all[i].download), files: all[i].files || {}, pages: all[i].view || {} }));
 }
 
 // ---------- admin: Simon's private view of requests and suggestions ----------

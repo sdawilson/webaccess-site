@@ -259,15 +259,19 @@ if (DEMO_URL) {
   document.querySelectorAll('[data-demo-link]').forEach((a) => { a.href = DEMO_URL; a.target = '_blank'; a.rel = 'noopener'; });
 }
 
-// ---------- Cookie-free visit & demo click counter ----------
-const count = (event) => {
+// ---------- Cookie-free visit, demo and download click counter ----------
+const count = (event, file) => {
   try {
-    const body = new Blob([JSON.stringify({ event, path: location.pathname })], { type: 'application/json' });
+    const body = new Blob([JSON.stringify({ event, path: location.pathname, file })], { type: 'application/json' });
     if (!(navigator.sendBeacon && navigator.sendBeacon('/api/hit', body))) fetch('/api/hit', { method: 'POST', body, keepalive: true }).catch(() => {});
   } catch { /* counting must never get in the way */ }
 };
 if (!navigator.webdriver && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') count('view');
-document.addEventListener('click', (e) => {
+// 'auxclick' catches a middle click (open in a new tab), which is also a download.
+const countClick = (e) => {
+  if (e.type === 'auxclick' && e.button !== 1) return;
   const a = e.target.closest && e.target.closest('[data-hit]');
-  if (a && !navigator.webdriver && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') count(a.dataset.hit);
-});
+  if (a && !navigator.webdriver && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') count(a.dataset.hit, a.dataset.file);
+};
+document.addEventListener('click', countClick);
+document.addEventListener('auxclick', countClick);
