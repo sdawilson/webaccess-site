@@ -69,6 +69,7 @@ The easiest way is the private admin page, **https://webaccessbuilder.com/admin*
 - The password is the edge script's secret `ADMIN_PASSWORD` (Bunny: Edge Platform > Scripting > webaccess-site > Env Configuration). Without it the admin page can't sign in. Changing it signs every browser out.
 - The page is static; the data comes from the edge script's `POST /api/admin/*` routes, which need the sign-in token. POST is never cached by the CDN.
 - The tick and note are saved in each item's JSON file in storage (`replied`, `repliedAt`, `note`).
+- The Visits panel shows page views, demo clicks and downloads for each day, from `stats/YYYY-MM-DD.json`. A download is counted when a Download button on the site is clicked (left or middle click), with which file (Windows, Linux, Linux ARM). Downloads from a direct link, not through the site, aren't counted.
 
 The files themselves are in Storage > `webaccess-site` > File Manager:
 

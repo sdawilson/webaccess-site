@@ -940,6 +940,7 @@ html:has(.guide) { scroll-behavior: auto; }
 .inbox-head h1 { font-size: clamp(1.8rem, 3vw, 2.3rem); }
 .visits { margin: 0 0 36px; }
 .visits h2 { font-size: 1.3rem; margin-bottom: 8px; }
+.visits-files { margin: -8px 0 14px; color: var(--muted); }
 .visits-totals { margin: 0 0 14px; font-weight: 600; color: var(--ink); }
 .visits-table td:nth-child(n+2):nth-child(-n+4), .visits-table th:nth-child(n+2):nth-child(-n+4) { text-align: right; font-variant-numeric: tabular-nums; }
 .visits-note { margin: 10px 0 0; color: var(--muted); font-size: 0.88rem; }
